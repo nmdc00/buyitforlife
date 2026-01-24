@@ -1,0 +1,974 @@
+  [1m[35m (223.9ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY)[0m
+  [1m[35m (0.5ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.5ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.4ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Create (327.7ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'test', '2026-01-24 21:45:22.082356', '2026-01-24 21:45:22.082360') RETURNING "key"[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Migrating to CreateBrands (20260124210000)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN immediate TRANSACTION[0m
+  [1m[35m (0.4ms)[0m  [1m[35mCREATE TABLE "brands" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar NOT NULL, "slug" varchar NOT NULL, "description" text, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_brands_on_name" ON "brands" ("name")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_brands_on_slug" ON "brands" ("slug")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260124210000') RETURNING "version"[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[36mCOMMIT TRANSACTION[0m
+Migrating to CreateProducts (20260124210100)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN immediate TRANSACTION[0m
+  [1m[35m (0.4ms)[0m  [1m[35mCREATE TABLE "products" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "brand_id" integer NOT NULL, "name" varchar NOT NULL, "slug" varchar NOT NULL, "category" varchar, "description" text, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_f3b4d49caa"
+FOREIGN KEY ("brand_id")
+  REFERENCES "brands" ("id")
+)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_products_on_brand_id" ON "products" ("brand_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_products_on_brand_id_and_slug" ON "products" ("brand_id", "slug")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260124210100') RETURNING "version"[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mCOMMIT TRANSACTION[0m
+Migrating to CreateSources (20260124210200)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN immediate TRANSACTION[0m
+  [1m[35m (0.4ms)[0m  [1m[35mCREATE TABLE "sources" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "source_type" varchar NOT NULL, "external_id" varchar, "url" varchar, "author" varchar, "created_at_source" datetime(6), "metadata" json, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_sources_on_source_type_and_external_id" ON "sources" ("source_type", "external_id")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260124210200') RETURNING "version"[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mCOMMIT TRANSACTION[0m
+Migrating to CreateReports (20260124210300)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN immediate TRANSACTION[0m
+  [1m[35m (0.4ms)[0m  [1m[35mCREATE TABLE "reports" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "brand_id" integer NOT NULL, "product_id" integer, "source_id" integer, "title" varchar, "body_excerpt" text, "permalink" varchar, "reported_at" datetime(6), "purchase_date" date, "failure_date" date, "confidence_score" integer, "status" varchar, "raw_data" json, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_27994dbca1"
+FOREIGN KEY ("brand_id")
+  REFERENCES "brands" ("id")
+, CONSTRAINT "fk_rails_17f0e3f3a9"
+FOREIGN KEY ("product_id")
+  REFERENCES "products" ("id")
+, CONSTRAINT "fk_rails_d459f8b8b1"
+FOREIGN KEY ("source_id")
+  REFERENCES "sources" ("id")
+)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_brand_id" ON "reports" ("brand_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_product_id" ON "reports" ("product_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_source_id" ON "reports" ("source_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_reported_at" ON "reports" ("reported_at")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_brand_id_and_product_id_and_reported_at" ON "reports" ("brand_id", "product_id", "reported_at")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260124210300') RETURNING "version"[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mCOMMIT TRANSACTION[0m
+Migrating to CreateEvidences (20260124210400)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN immediate TRANSACTION[0m
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE TABLE "evidences" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "report_id" integer NOT NULL, "kind" varchar NOT NULL, "url" varchar, "description" text, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_6999ba6864"
+FOREIGN KEY ("report_id")
+  REFERENCES "reports" ("id")
+)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_evidences_on_report_id" ON "evidences" ("report_id")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260124210400') RETURNING "version"[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mCOMMIT TRANSACTION[0m
+Migrating to CreateEvents (20260124210500)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN immediate TRANSACTION[0m
+  [1m[35m (0.6ms)[0m  [1m[35mCREATE TABLE "events" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "brand_id" integer NOT NULL, "product_id" integer, "kind" varchar NOT NULL, "occurred_on" date, "description" text, "source_url" varchar, "confidence_score" integer, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_ea818c4ce1"
+FOREIGN KEY ("brand_id")
+  REFERENCES "brands" ("id")
+, CONSTRAINT "fk_rails_d73beeedb1"
+FOREIGN KEY ("product_id")
+  REFERENCES "products" ("id")
+)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_events_on_brand_id" ON "events" ("brand_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_events_on_product_id" ON "events" ("product_id")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260124210500') RETURNING "version"[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[36mCOMMIT TRANSACTION[0m
+Migrating to AddCountryToReports (20260124220000)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN immediate TRANSACTION[0m
+  [1m[35m (0.6ms)[0m  [1m[35mALTER TABLE "reports" ADD "country" varchar[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_country" ON "reports" ("country")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260124220000') RETURNING "version"[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[36mCOMMIT TRANSACTION[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE IF EXISTS "brands"[0m
+  [1m[35m (69.2ms)[0m  [1m[35mCREATE TABLE "brands" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "created_at" datetime(6) NOT NULL, "description" text, "name" varchar NOT NULL, "slug" varchar NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_brands_on_name" ON "brands" ("name")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_brands_on_slug" ON "brands" ("slug")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE IF EXISTS "events"[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "events" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "brand_id" integer NOT NULL, "confidence_score" integer, "created_at" datetime(6) NOT NULL, "description" text, "kind" varchar NOT NULL, "occurred_on" date, "product_id" integer, "source_url" varchar, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_events_on_brand_id" ON "events" ("brand_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_events_on_product_id" ON "events" ("product_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE IF EXISTS "evidences"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "evidences" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "created_at" datetime(6) NOT NULL, "description" text, "kind" varchar NOT NULL, "report_id" integer NOT NULL, "updated_at" datetime(6) NOT NULL, "url" varchar)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_evidences_on_report_id" ON "evidences" ("report_id")[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE IF EXISTS "products"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "products" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "brand_id" integer NOT NULL, "category" varchar, "created_at" datetime(6) NOT NULL, "description" text, "name" varchar NOT NULL, "slug" varchar NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_products_on_brand_id_and_slug" ON "products" ("brand_id", "slug")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_products_on_brand_id" ON "products" ("brand_id")[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE IF EXISTS "reports"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "reports" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "body_excerpt" text, "brand_id" integer NOT NULL, "confidence_score" integer, "country" varchar, "created_at" datetime(6) NOT NULL, "failure_date" date, "permalink" varchar, "product_id" integer, "purchase_date" date, "raw_data" json, "reported_at" datetime(6), "source_id" integer, "status" varchar, "title" varchar, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_brand_id_and_product_id_and_reported_at" ON "reports" ("brand_id", "product_id", "reported_at")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_brand_id" ON "reports" ("brand_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_country" ON "reports" ("country")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_product_id" ON "reports" ("product_id")[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_reports_on_reported_at" ON "reports" ("reported_at")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_source_id" ON "reports" ("source_id")[0m
+  [1m[35m (0.0ms)[0m  [1m[35mDROP TABLE IF EXISTS "sources"[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "sources" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "author" varchar, "created_at" datetime(6) NOT NULL, "created_at_source" datetime(6), "external_id" varchar, "metadata" json, "source_type" varchar NOT NULL, "updated_at" datetime(6) NOT NULL, "url" varchar)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_sources_on_source_type_and_external_id" ON "sources" ("source_type", "external_id")[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN immediate TRANSACTION[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aevents" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "brand_id" integer NOT NULL, "confidence_score" integer, "created_at" datetime(6) NOT NULL, "description" text, "kind" varchar NOT NULL, "occurred_on" date, "product_id" integer, "source_url" varchar, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_aevents_on_product_id" ON "aevents" ("product_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_aevents_on_brand_id" ON "aevents" ("brand_id")[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "aevents" ("id","brand_id","confidence_score","created_at","description","kind","occurred_on","product_id","source_url","updated_at")
+                     SELECT "id","brand_id","confidence_score","created_at","description","kind","occurred_on","product_id","source_url","updated_at" FROM "events"[0m
+  [1m[35m (0.2ms)[0m  [1m[35mDROP TABLE "events"[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "events" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "brand_id" integer NOT NULL, "confidence_score" integer, "created_at" datetime(6) NOT NULL, "description" text, "kind" varchar NOT NULL, "occurred_on" date, "product_id" integer, "source_url" varchar, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_ea818c4ce1"
+FOREIGN KEY ("brand_id")
+  REFERENCES "brands" ("id")
+)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_events_on_brand_id" ON "events" ("brand_id")[0m
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE INDEX "index_events_on_product_id" ON "events" ("product_id")[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "events" ("id","brand_id","confidence_score","created_at","description","kind","occurred_on","product_id","source_url","updated_at")
+                     SELECT "id","brand_id","confidence_score","created_at","description","kind","occurred_on","product_id","source_url","updated_at" FROM "aevents"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "aevents"[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[36mCOMMIT TRANSACTION[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys[0m
+  [1m[35m (0.1ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN immediate TRANSACTION[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aevents" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "brand_id" integer NOT NULL, "confidence_score" integer, "created_at" datetime(6) NOT NULL, "description" text, "kind" varchar NOT NULL, "occurred_on" date, "product_id" integer, "source_url" varchar, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_aevents_on_product_id" ON "aevents" ("product_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_aevents_on_brand_id" ON "aevents" ("brand_id")[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "aevents" ("id","brand_id","confidence_score","created_at","description","kind","occurred_on","product_id","source_url","updated_at")
+                     SELECT "id","brand_id","confidence_score","created_at","description","kind","occurred_on","product_id","source_url","updated_at" FROM "events"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "events"[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "events" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "brand_id" integer NOT NULL, "confidence_score" integer, "created_at" datetime(6) NOT NULL, "description" text, "kind" varchar NOT NULL, "occurred_on" date, "product_id" integer, "source_url" varchar, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_ea818c4ce1"
+FOREIGN KEY ("brand_id")
+  REFERENCES "brands" ("id")
+, CONSTRAINT "fk_rails_d73beeedb1"
+FOREIGN KEY ("product_id")
+  REFERENCES "products" ("id")
+)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_events_on_brand_id" ON "events" ("brand_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_events_on_product_id" ON "events" ("product_id")[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "events" ("id","brand_id","confidence_score","created_at","description","kind","occurred_on","product_id","source_url","updated_at")
+                     SELECT "id","brand_id","confidence_score","created_at","description","kind","occurred_on","product_id","source_url","updated_at" FROM "aevents"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "aevents"[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mCOMMIT TRANSACTION[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN immediate TRANSACTION[0m
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aevidences" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "created_at" datetime(6) NOT NULL, "description" text, "kind" varchar NOT NULL, "report_id" integer NOT NULL, "updated_at" datetime(6) NOT NULL, "url" varchar)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_aevidences_on_report_id" ON "aevidences" ("report_id")[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "aevidences" ("id","created_at","description","kind","report_id","updated_at","url")
+                     SELECT "id","created_at","description","kind","report_id","updated_at","url" FROM "evidences"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "evidences"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "evidences" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "created_at" datetime(6) NOT NULL, "description" text, "kind" varchar NOT NULL, "report_id" integer NOT NULL, "updated_at" datetime(6) NOT NULL, "url" varchar, CONSTRAINT "fk_rails_6999ba6864"
+FOREIGN KEY ("report_id")
+  REFERENCES "reports" ("id")
+)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_evidences_on_report_id" ON "evidences" ("report_id")[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "evidences" ("id","created_at","description","kind","report_id","updated_at","url")
+                     SELECT "id","created_at","description","kind","report_id","updated_at","url" FROM "aevidences"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "aevidences"[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[36mCOMMIT TRANSACTION[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN immediate TRANSACTION[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aproducts" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "brand_id" integer NOT NULL, "category" varchar, "created_at" datetime(6) NOT NULL, "description" text, "name" varchar NOT NULL, "slug" varchar NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_aproducts_on_brand_id" ON "aproducts" ("brand_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "tindex_aproducts_on_brand_id_and_slug" ON "aproducts" ("brand_id", "slug")[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "aproducts" ("id","brand_id","category","created_at","description","name","slug","updated_at")
+                     SELECT "id","brand_id","category","created_at","description","name","slug","updated_at" FROM "products"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "products"[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "products" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "brand_id" integer NOT NULL, "category" varchar, "created_at" datetime(6) NOT NULL, "description" text, "name" varchar NOT NULL, "slug" varchar NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_f3b4d49caa"
+FOREIGN KEY ("brand_id")
+  REFERENCES "brands" ("id")
+)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_products_on_brand_id_and_slug" ON "products" ("brand_id", "slug")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_products_on_brand_id" ON "products" ("brand_id")[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "products" ("id","brand_id","category","created_at","description","name","slug","updated_at")
+                     SELECT "id","brand_id","category","created_at","description","name","slug","updated_at" FROM "aproducts"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "aproducts"[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mCOMMIT TRANSACTION[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON[0m
+  [1m[35m (0.1ms)[0m  [1m[35mPRAGMA foreign_keys = OFF[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN immediate TRANSACTION[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "areports" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "body_excerpt" text, "brand_id" integer NOT NULL, "confidence_score" integer, "country" varchar, "created_at" datetime(6) NOT NULL, "failure_date" date, "permalink" varchar, "product_id" integer, "purchase_date" date, "raw_data" json, "reported_at" datetime(6), "source_id" integer, "status" varchar, "title" varchar, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_areports_on_source_id" ON "areports" ("source_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_areports_on_reported_at" ON "areports" ("reported_at")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_areports_on_product_id" ON "areports" ("product_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_areports_on_country" ON "areports" ("country")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_areports_on_brand_id" ON "areports" ("brand_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_areports_on_brand_id_and_product_id_and_reported_at" ON "areports" ("brand_id", "product_id", "reported_at")[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "areports" ("id","body_excerpt","brand_id","confidence_score","country","created_at","failure_date","permalink","product_id","purchase_date","raw_data","reported_at","source_id","status","title","updated_at")
+                     SELECT "id","body_excerpt","brand_id","confidence_score","country","created_at","failure_date","permalink","product_id","purchase_date","raw_data","reported_at","source_id","status","title","updated_at" FROM "reports"[0m
+  [1m[35m (0.3ms)[0m  [1m[35mDROP TABLE "reports"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "reports" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "body_excerpt" text, "brand_id" integer NOT NULL, "confidence_score" integer, "country" varchar, "created_at" datetime(6) NOT NULL, "failure_date" date, "permalink" varchar, "product_id" integer, "purchase_date" date, "raw_data" json, "reported_at" datetime(6), "source_id" integer, "status" varchar, "title" varchar, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_27994dbca1"
+FOREIGN KEY ("brand_id")
+  REFERENCES "brands" ("id")
+)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_brand_id_and_product_id_and_reported_at" ON "reports" ("brand_id", "product_id", "reported_at")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_brand_id" ON "reports" ("brand_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_country" ON "reports" ("country")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_product_id" ON "reports" ("product_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_reported_at" ON "reports" ("reported_at")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_source_id" ON "reports" ("source_id")[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "reports" ("id","body_excerpt","brand_id","confidence_score","country","created_at","failure_date","permalink","product_id","purchase_date","raw_data","reported_at","source_id","status","title","updated_at")
+                     SELECT "id","body_excerpt","brand_id","confidence_score","country","created_at","failure_date","permalink","product_id","purchase_date","raw_data","reported_at","source_id","status","title","updated_at" FROM "areports"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "areports"[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mCOMMIT TRANSACTION[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN immediate TRANSACTION[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "areports" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "body_excerpt" text, "brand_id" integer NOT NULL, "confidence_score" integer, "country" varchar, "created_at" datetime(6) NOT NULL, "failure_date" date, "permalink" varchar, "product_id" integer, "purchase_date" date, "raw_data" json, "reported_at" datetime(6), "source_id" integer, "status" varchar, "title" varchar, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_areports_on_source_id" ON "areports" ("source_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_areports_on_reported_at" ON "areports" ("reported_at")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_areports_on_product_id" ON "areports" ("product_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_areports_on_country" ON "areports" ("country")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_areports_on_brand_id" ON "areports" ("brand_id")[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "tindex_areports_on_brand_id_and_product_id_and_reported_at" ON "areports" ("brand_id", "product_id", "reported_at")[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "areports" ("id","body_excerpt","brand_id","confidence_score","country","created_at","failure_date","permalink","product_id","purchase_date","raw_data","reported_at","source_id","status","title","updated_at")
+                     SELECT "id","body_excerpt","brand_id","confidence_score","country","created_at","failure_date","permalink","product_id","purchase_date","raw_data","reported_at","source_id","status","title","updated_at" FROM "reports"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "reports"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "reports" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "body_excerpt" text, "brand_id" integer NOT NULL, "confidence_score" integer, "country" varchar, "created_at" datetime(6) NOT NULL, "failure_date" date, "permalink" varchar, "product_id" integer, "purchase_date" date, "raw_data" json, "reported_at" datetime(6), "source_id" integer, "status" varchar, "title" varchar, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_27994dbca1"
+FOREIGN KEY ("brand_id")
+  REFERENCES "brands" ("id")
+, CONSTRAINT "fk_rails_17f0e3f3a9"
+FOREIGN KEY ("product_id")
+  REFERENCES "products" ("id")
+)[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_reports_on_brand_id_and_product_id_and_reported_at" ON "reports" ("brand_id", "product_id", "reported_at")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_brand_id" ON "reports" ("brand_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_country" ON "reports" ("country")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_product_id" ON "reports" ("product_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_reported_at" ON "reports" ("reported_at")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_source_id" ON "reports" ("source_id")[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "reports" ("id","body_excerpt","brand_id","confidence_score","country","created_at","failure_date","permalink","product_id","purchase_date","raw_data","reported_at","source_id","status","title","updated_at")
+                     SELECT "id","body_excerpt","brand_id","confidence_score","country","created_at","failure_date","permalink","product_id","purchase_date","raw_data","reported_at","source_id","status","title","updated_at" FROM "areports"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "areports"[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mCOMMIT TRANSACTION[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = OFF[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN immediate TRANSACTION[0m
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE TEMPORARY TABLE "areports" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "body_excerpt" text, "brand_id" integer NOT NULL, "confidence_score" integer, "country" varchar, "created_at" datetime(6) NOT NULL, "failure_date" date, "permalink" varchar, "product_id" integer, "purchase_date" date, "raw_data" json, "reported_at" datetime(6), "source_id" integer, "status" varchar, "title" varchar, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "tindex_areports_on_source_id" ON "areports" ("source_id")[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "tindex_areports_on_reported_at" ON "areports" ("reported_at")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_areports_on_product_id" ON "areports" ("product_id")[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "tindex_areports_on_country" ON "areports" ("country")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_areports_on_brand_id" ON "areports" ("brand_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "tindex_areports_on_brand_id_and_product_id_and_reported_at" ON "areports" ("brand_id", "product_id", "reported_at")[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "areports" ("id","body_excerpt","brand_id","confidence_score","country","created_at","failure_date","permalink","product_id","purchase_date","raw_data","reported_at","source_id","status","title","updated_at")
+                     SELECT "id","body_excerpt","brand_id","confidence_score","country","created_at","failure_date","permalink","product_id","purchase_date","raw_data","reported_at","source_id","status","title","updated_at" FROM "reports"[0m
+  [1m[35m (0.2ms)[0m  [1m[35mDROP TABLE "reports"[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "reports" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "body_excerpt" text, "brand_id" integer NOT NULL, "confidence_score" integer, "country" varchar, "created_at" datetime(6) NOT NULL, "failure_date" date, "permalink" varchar, "product_id" integer, "purchase_date" date, "raw_data" json, "reported_at" datetime(6), "source_id" integer, "status" varchar, "title" varchar, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_17f0e3f3a9"
+FOREIGN KEY ("product_id")
+  REFERENCES "products" ("id")
+, CONSTRAINT "fk_rails_27994dbca1"
+FOREIGN KEY ("brand_id")
+  REFERENCES "brands" ("id")
+, CONSTRAINT "fk_rails_d459f8b8b1"
+FOREIGN KEY ("source_id")
+  REFERENCES "sources" ("id")
+)[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_reports_on_brand_id_and_product_id_and_reported_at" ON "reports" ("brand_id", "product_id", "reported_at")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_brand_id" ON "reports" ("brand_id")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_country" ON "reports" ("country")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_product_id" ON "reports" ("product_id")[0m
+  [1m[35m (0.4ms)[0m  [1m[35mCREATE INDEX "index_reports_on_reported_at" ON "reports" ("reported_at")[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_reports_on_source_id" ON "reports" ("source_id")[0m
+  [1m[35mSQL (0.1ms)[0m  [1m[32mINSERT INTO "reports" ("id","body_excerpt","brand_id","confidence_score","country","created_at","failure_date","permalink","product_id","purchase_date","raw_data","reported_at","source_id","status","title","updated_at")
+                     SELECT "id","body_excerpt","brand_id","confidence_score","country","created_at","failure_date","permalink","product_id","purchase_date","raw_data","reported_at","source_id","status","title","updated_at" FROM "areports"[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "areports"[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mCOMMIT TRANSACTION[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY)[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[35m (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES (20260124220000)[0m
+  [1m[35m (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" (version) VALUES
+(20260124210500),
+(20260124210400),
+(20260124210300),
+(20260124210200),
+(20260124210100),
+(20260124210000);[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Create (0.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'test', '2026-01-24 21:45:28.341608', '2026-01-24 21:45:28.341611') RETURNING "key"[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "environment"]]
+  [1m[36mActiveRecord::InternalMetadata Load (0.1ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::InternalMetadata Create (0.1ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('schema_sha1', 'fb7f3a354af7b9d0834194b4f0921ab93fcb4f85', '2026-01-24 21:45:28.342674', '2026-01-24 21:45:28.342676') RETURNING "key"[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.5ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 21:45:29.151169"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 21:45:29.151169"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mReport Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "reports"[0m
+Started POST "/reports" for 127.0.0.1 at 2026-01-24 21:45:29 +0000
+Processing by ReportsController#create as HTML
+  Parameters: {"report" => {"brand_id" => "1", "title" => "Broken widget", "body_excerpt" => "Stopped working after a week.", "country" => "Canada"}}
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Load (0.4ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE "brands"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mReport Create (0.4ms)[0m  [1m[32mINSERT INTO "reports" ("body_excerpt", "brand_id", "confidence_score", "country", "created_at", "failure_date", "permalink", "product_id", "purchase_date", "raw_data", "reported_at", "source_id", "status", "title", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["body_excerpt", "Stopped working after a week."], ["brand_id", 1], ["confidence_score", nil], ["country", "Canada"], ["created_at", "2026-01-24 21:45:29.681225"], ["failure_date", nil], ["permalink", nil], ["product_id", nil], ["purchase_date", nil], ["raw_data", nil], ["reported_at", "2026-01-24 21:45:29.668460"], ["source_id", nil], ["status", nil], ["title", "Broken widget"], ["updated_at", "2026-01-24 21:45:29.681225"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Redirected to http://www.example.com/reports/1
+Completed 302 Found in 234ms (ActiveRecord: 1.8ms (2 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mReport Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "reports"[0m
+  [1m[36mReport Load (0.2ms)[0m  [1m[34mSELECT "reports".* FROM "reports" ORDER BY "reports"."id" DESC LIMIT ?[0m  [["LIMIT", 1]]
+  [1m[36mEvidence Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "evidences" WHERE "evidences"."report_id" = ?[0m  [["report_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.2ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 21:45:29.754964"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 21:45:29.754964"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mEvidence Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "evidences"[0m
+Started POST "/reports" for 127.0.0.1 at 2026-01-24 21:45:29 +0000
+Processing by ReportsController#create as HTML
+  Parameters: {"report" => {"brand_id" => "1", "title" => "Battery leak", "photo_url" => "https://example.com/photo.jpg"}}
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE "brands"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mReport Create (0.1ms)[0m  [1m[32mINSERT INTO "reports" ("body_excerpt", "brand_id", "confidence_score", "country", "created_at", "failure_date", "permalink", "product_id", "purchase_date", "raw_data", "reported_at", "source_id", "status", "title", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["body_excerpt", nil], ["brand_id", 1], ["confidence_score", nil], ["country", nil], ["created_at", "2026-01-24 21:45:29.759200"], ["failure_date", nil], ["permalink", nil], ["product_id", nil], ["purchase_date", nil], ["raw_data", nil], ["reported_at", "2026-01-24 21:45:29.758208"], ["source_id", nil], ["status", nil], ["title", "Battery leak"], ["updated_at", "2026-01-24 21:45:29.759200"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEvidence Create (0.3ms)[0m  [1m[32mINSERT INTO "evidences" ("created_at", "description", "kind", "report_id", "updated_at", "url") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 21:45:29.766525"], ["description", nil], ["kind", "photo"], ["report_id", 1], ["updated_at", "2026-01-24 21:45:29.766525"], ["url", "https://example.com/photo.jpg"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Redirected to http://www.example.com/reports/1
+Completed 302 Found in 11ms (ActiveRecord: 0.8ms (3 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mEvidence Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "evidences"[0m
+  [1m[36mEvidence Load (0.2ms)[0m  [1m[34mSELECT "evidences".* FROM "evidences" ORDER BY "evidences"."id" DESC LIMIT ?[0m  [["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.8ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (11.4ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.3ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 21:57:16.162464"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 21:57:16.162464"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProduct Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = ? AND "products"."brand_id" = ? LIMIT ?[0m  [["slug", "rocket-skates"], ["brand_id", 1], ["LIMIT", 1]]
+  [1m[36mProduct Create (0.2ms)[0m  [1m[32mINSERT INTO "products" ("brand_id", "category", "created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["brand_id", 1], ["category", nil], ["created_at", "2026-01-24 21:57:16.241001"], ["description", nil], ["name", "Rocket Skates"], ["slug", "rocket-skates"], ["updated_at", "2026-01-24 21:57:16.241001"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/search?brand=Acme" for 127.0.0.1 at 2026-01-24 21:57:16 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme"}
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = ?) ORDER BY "brands"."id" ASC LIMIT ?[0m  [[nil, "acme"], ["LIMIT", 1]]
+  [1m[36mProduct Load (0.2ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? ORDER BY "products"."name" ASC[0m  [["brand_id", 1]]
+  [1m[36mReport Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "reports"."country" AS "reports_country" FROM "reports" WHERE "reports"."brand_id" = ? AND NOT (("reports"."country" = ? OR "reports"."country" IS NULL)) GROUP BY "reports"."country" ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["country", ""], ["LIMIT", 100]]
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC[0m
+  [1m[36mReport Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "reports" WHERE "reports"."brand_id" = ? LIMIT ?[0m  [["brand_id", 1], ["LIMIT", 1]]
+  Rendered search/index.html.erb within layouts/application (Duration: 31.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 235.3ms | GC: 0.0ms)
+Completed 200 OK in 669ms (Views: 385.7ms | ActiveRecord: 1.3ms (5 queries, 0 cached) | GC: 0.7ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.3ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 21:57:17.197235"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 21:57:17.197235"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProduct Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = ? AND "products"."brand_id" = ? LIMIT ?[0m  [["slug", "rocket-skates"], ["brand_id", 1], ["LIMIT", 1]]
+  [1m[36mProduct Create (0.4ms)[0m  [1m[32mINSERT INTO "products" ("brand_id", "category", "created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["brand_id", 1], ["category", nil], ["created_at", "2026-01-24 21:57:17.201390"], ["description", nil], ["name", "Rocket Skates"], ["slug", "rocket-skates"], ["updated_at", "2026-01-24 21:57:17.201390"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mReport Create (0.7ms)[0m  [1m[32mINSERT INTO "reports" ("body_excerpt", "brand_id", "confidence_score", "country", "created_at", "failure_date", "permalink", "product_id", "purchase_date", "raw_data", "reported_at", "source_id", "status", "title", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["body_excerpt", nil], ["brand_id", 1], ["confidence_score", nil], ["country", "Canada"], ["created_at", "2026-01-24 21:57:17.221419"], ["failure_date", nil], ["permalink", nil], ["product_id", 1], ["purchase_date", nil], ["raw_data", nil], ["reported_at", nil], ["source_id", nil], ["status", nil], ["title", "Fail"], ["updated_at", "2026-01-24 21:57:17.221419"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/search?brand=Acme&product_id=1" for 127.0.0.1 at 2026-01-24 21:57:17 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "product_id" => "1"}
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = ?) ORDER BY "brands"."id" ASC LIMIT ?[0m  [[nil, "acme"], ["LIMIT", 1]]
+  [1m[36mProduct Load (0.3ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? ORDER BY "products"."name" ASC[0m  [["brand_id", 1]]
+  [1m[36mProduct Load (0.3ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? AND "products"."id" = ? ORDER BY "products"."name" ASC LIMIT ?[0m  [["brand_id", 1], ["id", 1], ["LIMIT", 1]]
+  [1m[36mReport Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "reports"."country" AS "reports_country" FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? AND NOT (("reports"."country" = ? OR "reports"."country" IS NULL)) GROUP BY "reports"."country" ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["country", ""], ["LIMIT", 100]]
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC[0m
+  [1m[36mReport Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["LIMIT", 1]]
+  [1m[36mReport Load (0.3ms)[0m  [1m[34mSELECT "reports".* FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["LIMIT", 100]]
+  Rendered search/index.html.erb within layouts/application (Duration: 5.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.9ms | GC: 0.0ms)
+Completed 200 OK in 13ms (Views: 5.9ms | ActiveRecord: 1.6ms (7 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.2ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 21:57:17.596204"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 21:57:17.596204"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProduct Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = ? AND "products"."brand_id" = ? LIMIT ?[0m  [["slug", "rocket-skates"], ["brand_id", 1], ["LIMIT", 1]]
+  [1m[36mProduct Create (0.2ms)[0m  [1m[32mINSERT INTO "products" ("brand_id", "category", "created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["brand_id", 1], ["category", nil], ["created_at", "2026-01-24 21:57:17.598951"], ["description", nil], ["name", "Rocket Skates"], ["slug", "rocket-skates"], ["updated_at", "2026-01-24 21:57:17.598951"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/search?brand=Acme&product_id=1" for 127.0.0.1 at 2026-01-24 21:57:17 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "product_id" => "1"}
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = ?) ORDER BY "brands"."id" ASC LIMIT ?[0m  [[nil, "acme"], ["LIMIT", 1]]
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? ORDER BY "products"."name" ASC[0m  [["brand_id", 1]]
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? AND "products"."id" = ? ORDER BY "products"."name" ASC LIMIT ?[0m  [["brand_id", 1], ["id", 1], ["LIMIT", 1]]
+  [1m[36mReport Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "reports"."country" AS "reports_country" FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? AND NOT (("reports"."country" = ? OR "reports"."country" IS NULL)) GROUP BY "reports"."country" ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["country", ""], ["LIMIT", 100]]
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC[0m
+  [1m[36mReport Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["LIMIT", 1]]
+  Rendered search/index.html.erb within layouts/application (Duration: 1.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.2ms | GC: 0.0ms)
+Completed 200 OK in 6ms (Views: 2.4ms | ActiveRecord: 0.6ms (6 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.5ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.3ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 21:57:40.040225"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 21:57:40.040225"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProduct Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = ? AND "products"."brand_id" = ? LIMIT ?[0m  [["slug", "rocket-skates"], ["brand_id", 1], ["LIMIT", 1]]
+  [1m[36mProduct Create (0.4ms)[0m  [1m[32mINSERT INTO "products" ("brand_id", "category", "created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["brand_id", 1], ["category", nil], ["created_at", "2026-01-24 21:57:40.061416"], ["description", nil], ["name", "Rocket Skates"], ["slug", "rocket-skates"], ["updated_at", "2026-01-24 21:57:40.061416"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/search?brand=Acme" for 127.0.0.1 at 2026-01-24 21:57:40 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme"}
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = ?) ORDER BY "brands"."id" ASC LIMIT ?[0m  [[nil, "acme"], ["LIMIT", 1]]
+  [1m[36mProduct Load (0.2ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? ORDER BY "products"."name" ASC[0m  [["brand_id", 1]]
+  [1m[36mReport Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "reports"."country" AS "reports_country" FROM "reports" WHERE "reports"."brand_id" = ? AND NOT (("reports"."country" = ? OR "reports"."country" IS NULL)) GROUP BY "reports"."country" ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["country", ""], ["LIMIT", 100]]
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC[0m
+  [1m[36mReport Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "reports" WHERE "reports"."brand_id" = ? LIMIT ?[0m  [["brand_id", 1], ["LIMIT", 1]]
+  Rendered search/index.html.erb within layouts/application (Duration: 7.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 15.4ms | GC: 0.0ms)
+Completed 200 OK in 40ms (Views: 17.9ms | ActiveRecord: 1.4ms (5 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.4ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 21:57:40.171788"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 21:57:40.171788"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProduct Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = ? AND "products"."brand_id" = ? LIMIT ?[0m  [["slug", "rocket-skates"], ["brand_id", 1], ["LIMIT", 1]]
+  [1m[36mProduct Create (0.2ms)[0m  [1m[32mINSERT INTO "products" ("brand_id", "category", "created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["brand_id", 1], ["category", nil], ["created_at", "2026-01-24 21:57:40.176342"], ["description", nil], ["name", "Rocket Skates"], ["slug", "rocket-skates"], ["updated_at", "2026-01-24 21:57:40.176342"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mReport Create (0.4ms)[0m  [1m[32mINSERT INTO "reports" ("body_excerpt", "brand_id", "confidence_score", "country", "created_at", "failure_date", "permalink", "product_id", "purchase_date", "raw_data", "reported_at", "source_id", "status", "title", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["body_excerpt", nil], ["brand_id", 1], ["confidence_score", nil], ["country", "Canada"], ["created_at", "2026-01-24 21:57:40.188640"], ["failure_date", nil], ["permalink", nil], ["product_id", 1], ["purchase_date", nil], ["raw_data", nil], ["reported_at", nil], ["source_id", nil], ["status", nil], ["title", "Fail"], ["updated_at", "2026-01-24 21:57:40.188640"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/search?brand=Acme&product_id=1" for 127.0.0.1 at 2026-01-24 21:57:40 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "product_id" => "1"}
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = ?) ORDER BY "brands"."id" ASC LIMIT ?[0m  [[nil, "acme"], ["LIMIT", 1]]
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? ORDER BY "products"."name" ASC[0m  [["brand_id", 1]]
+  [1m[36mProduct Load (0.2ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? AND "products"."id" = ? ORDER BY "products"."name" ASC LIMIT ?[0m  [["brand_id", 1], ["id", 1], ["LIMIT", 1]]
+  [1m[36mReport Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "reports"."country" AS "reports_country" FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? AND NOT (("reports"."country" = ? OR "reports"."country" IS NULL)) GROUP BY "reports"."country" ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["country", ""], ["LIMIT", 100]]
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC[0m
+  [1m[36mReport Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["LIMIT", 1]]
+  [1m[36mReport Load (0.2ms)[0m  [1m[34mSELECT "reports".* FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["LIMIT", 100]]
+  Rendered search/index.html.erb within layouts/application (Duration: 3.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.1ms | GC: 0.0ms)
+Completed 200 OK in 10ms (Views: 4.2ms | ActiveRecord: 1.2ms (7 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.2ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 21:57:40.225814"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 21:57:40.225814"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProduct Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = ? AND "products"."brand_id" = ? LIMIT ?[0m  [["slug", "rocket-skates"], ["brand_id", 1], ["LIMIT", 1]]
+  [1m[36mProduct Create (0.1ms)[0m  [1m[32mINSERT INTO "products" ("brand_id", "category", "created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["brand_id", 1], ["category", nil], ["created_at", "2026-01-24 21:57:40.227940"], ["description", nil], ["name", "Rocket Skates"], ["slug", "rocket-skates"], ["updated_at", "2026-01-24 21:57:40.227940"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/search?brand=Acme&product_id=1" for 127.0.0.1 at 2026-01-24 21:57:40 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "product_id" => "1"}
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = ?) ORDER BY "brands"."id" ASC LIMIT ?[0m  [[nil, "acme"], ["LIMIT", 1]]
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? ORDER BY "products"."name" ASC[0m  [["brand_id", 1]]
+  [1m[36mProduct Load (0.2ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? AND "products"."id" = ? ORDER BY "products"."name" ASC LIMIT ?[0m  [["brand_id", 1], ["id", 1], ["LIMIT", 1]]
+  [1m[36mReport Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "reports"."country" AS "reports_country" FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? AND NOT (("reports"."country" = ? OR "reports"."country" IS NULL)) GROUP BY "reports"."country" ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["country", ""], ["LIMIT", 100]]
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC[0m
+  [1m[36mReport Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["LIMIT", 1]]
+  Rendered search/index.html.erb within layouts/application (Duration: 1.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.0ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 2.2ms | ActiveRecord: 0.8ms (6 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.9ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (18.3ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.3ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 22:04:45.008221"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 22:04:45.008221"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProduct Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = ? AND "products"."brand_id" = ? LIMIT ?[0m  [["slug", "rocket-skates"], ["brand_id", 1], ["LIMIT", 1]]
+  [1m[36mProduct Create (0.2ms)[0m  [1m[32mINSERT INTO "products" ("brand_id", "category", "created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["brand_id", 1], ["category", nil], ["created_at", "2026-01-24 22:04:45.046707"], ["description", nil], ["name", "Rocket Skates"], ["slug", "rocket-skates"], ["updated_at", "2026-01-24 22:04:45.046707"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/search?brand=Acme" for 127.0.0.1 at 2026-01-24 22:04:45 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme"}
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = ?) ORDER BY "brands"."id" ASC LIMIT ?[0m  [[nil, "acme"], ["LIMIT", 1]]
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? ORDER BY "products"."name" ASC[0m  [["brand_id", 1]]
+  [1m[36mReport Count (0.5ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "reports"."country" AS "reports_country" FROM "reports" WHERE "reports"."brand_id" = ? AND NOT (("reports"."country" = ? OR "reports"."country" IS NULL)) GROUP BY "reports"."country" ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["country", ""], ["LIMIT", 100]]
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC[0m
+  [1m[36mReport Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "reports" WHERE "reports"."brand_id" = ? LIMIT ?[0m  [["brand_id", 1], ["LIMIT", 1]]
+  Rendered search/index.html.erb within layouts/application (Duration: 180.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 193.0ms | GC: 0.0ms)
+Completed 200 OK in 307ms (Views: 241.1ms | ActiveRecord: 1.6ms (5 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.2ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 22:04:45.560466"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 22:04:45.560466"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProduct Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = ? AND "products"."brand_id" = ? LIMIT ?[0m  [["slug", "rocket-skates"], ["brand_id", 1], ["LIMIT", 1]]
+  [1m[36mProduct Create (0.1ms)[0m  [1m[32mINSERT INTO "products" ("brand_id", "category", "created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["brand_id", 1], ["category", nil], ["created_at", "2026-01-24 22:04:45.563216"], ["description", nil], ["name", "Rocket Skates"], ["slug", "rocket-skates"], ["updated_at", "2026-01-24 22:04:45.563216"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mReport Create (0.5ms)[0m  [1m[32mINSERT INTO "reports" ("body_excerpt", "brand_id", "confidence_score", "country", "created_at", "failure_date", "permalink", "product_id", "purchase_date", "raw_data", "reported_at", "source_id", "status", "title", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["body_excerpt", nil], ["brand_id", 1], ["confidence_score", nil], ["country", "Canada"], ["created_at", "2026-01-24 22:04:45.575418"], ["failure_date", nil], ["permalink", nil], ["product_id", 1], ["purchase_date", nil], ["raw_data", nil], ["reported_at", nil], ["source_id", nil], ["status", nil], ["title", "Fail"], ["updated_at", "2026-01-24 22:04:45.575418"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/search?brand=Acme&product_id=1" for 127.0.0.1 at 2026-01-24 22:04:45 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "product_id" => "1"}
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = ?) ORDER BY "brands"."id" ASC LIMIT ?[0m  [[nil, "acme"], ["LIMIT", 1]]
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? ORDER BY "products"."name" ASC[0m  [["brand_id", 1]]
+  [1m[36mProduct Load (0.2ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? AND "products"."id" = ? ORDER BY "products"."name" ASC LIMIT ?[0m  [["brand_id", 1], ["id", 1], ["LIMIT", 1]]
+  [1m[36mReport Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "reports"."country" AS "reports_country" FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? AND NOT (("reports"."country" = ? OR "reports"."country" IS NULL)) GROUP BY "reports"."country" ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["country", ""], ["LIMIT", 100]]
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC[0m
+  [1m[36mReport Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["LIMIT", 1]]
+  [1m[36mReport Load (0.3ms)[0m  [1m[34mSELECT "reports".* FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["LIMIT", 100]]
+  Rendered search/index.html.erb within layouts/application (Duration: 3.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.6ms | GC: 0.0ms)
+Completed 200 OK in 26ms (Views: 4.9ms | ActiveRecord: 1.4ms (7 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.3ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 22:04:45.643633"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 22:04:45.643633"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProduct Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = ? AND "products"."brand_id" = ? LIMIT ?[0m  [["slug", "rocket-skates"], ["brand_id", 1], ["LIMIT", 1]]
+  [1m[36mProduct Create (0.2ms)[0m  [1m[32mINSERT INTO "products" ("brand_id", "category", "created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["brand_id", 1], ["category", nil], ["created_at", "2026-01-24 22:04:45.647471"], ["description", nil], ["name", "Rocket Skates"], ["slug", "rocket-skates"], ["updated_at", "2026-01-24 22:04:45.647471"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/search?brand=Acme&product_id=1" for 127.0.0.1 at 2026-01-24 22:04:45 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "product_id" => "1"}
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = ?) ORDER BY "brands"."id" ASC LIMIT ?[0m  [[nil, "acme"], ["LIMIT", 1]]
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? ORDER BY "products"."name" ASC[0m  [["brand_id", 1]]
+  [1m[36mProduct Load (0.3ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? AND "products"."id" = ? ORDER BY "products"."name" ASC LIMIT ?[0m  [["brand_id", 1], ["id", 1], ["LIMIT", 1]]
+  [1m[36mReport Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "reports"."country" AS "reports_country" FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? AND NOT (("reports"."country" = ? OR "reports"."country" IS NULL)) GROUP BY "reports"."country" ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["country", ""], ["LIMIT", 100]]
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.0ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC[0m
+  [1m[36mReport Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["LIMIT", 1]]
+  Rendered search/index.html.erb within layouts/application (Duration: 1.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.9ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 2.1ms | ActiveRecord: 0.9ms (6 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.7ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.3ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 22:04:51.623128"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 22:04:51.623128"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProduct Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = ? AND "products"."brand_id" = ? LIMIT ?[0m  [["slug", "rocket-skates"], ["brand_id", 1], ["LIMIT", 1]]
+  [1m[36mProduct Create (0.1ms)[0m  [1m[32mINSERT INTO "products" ("brand_id", "category", "created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["brand_id", 1], ["category", nil], ["created_at", "2026-01-24 22:04:51.639986"], ["description", nil], ["name", "Rocket Skates"], ["slug", "rocket-skates"], ["updated_at", "2026-01-24 22:04:51.639986"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/search?brand=Acme" for 127.0.0.1 at 2026-01-24 22:04:51 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme"}
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = ?) ORDER BY "brands"."id" ASC LIMIT ?[0m  [[nil, "acme"], ["LIMIT", 1]]
+  [1m[36mProduct Load (0.2ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? ORDER BY "products"."name" ASC[0m  [["brand_id", 1]]
+  [1m[36mReport Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "reports"."country" AS "reports_country" FROM "reports" WHERE "reports"."brand_id" = ? AND NOT (("reports"."country" = ? OR "reports"."country" IS NULL)) GROUP BY "reports"."country" ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["country", ""], ["LIMIT", 100]]
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC[0m
+  [1m[36mReport Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "reports" WHERE "reports"."brand_id" = ? LIMIT ?[0m  [["brand_id", 1], ["LIMIT", 1]]
+  Rendered search/index.html.erb within layouts/application (Duration: 12.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 14.3ms | GC: 0.0ms)
+Completed 200 OK in 40ms (Views: 18.3ms | ActiveRecord: 1.2ms (5 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.2ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 22:04:51.721978"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 22:04:51.721978"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProduct Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = ? AND "products"."brand_id" = ? LIMIT ?[0m  [["slug", "rocket-skates"], ["brand_id", 1], ["LIMIT", 1]]
+  [1m[36mProduct Create (0.1ms)[0m  [1m[32mINSERT INTO "products" ("brand_id", "category", "created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["brand_id", 1], ["category", nil], ["created_at", "2026-01-24 22:04:51.724204"], ["description", nil], ["name", "Rocket Skates"], ["slug", "rocket-skates"], ["updated_at", "2026-01-24 22:04:51.724204"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mReport Create (0.7ms)[0m  [1m[32mINSERT INTO "reports" ("body_excerpt", "brand_id", "confidence_score", "country", "created_at", "failure_date", "permalink", "product_id", "purchase_date", "raw_data", "reported_at", "source_id", "status", "title", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["body_excerpt", nil], ["brand_id", 1], ["confidence_score", nil], ["country", "Canada"], ["created_at", "2026-01-24 22:04:51.737948"], ["failure_date", nil], ["permalink", nil], ["product_id", 1], ["purchase_date", nil], ["raw_data", nil], ["reported_at", nil], ["source_id", nil], ["status", nil], ["title", "Fail"], ["updated_at", "2026-01-24 22:04:51.737948"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/search?brand=Acme&product_id=1" for 127.0.0.1 at 2026-01-24 22:04:51 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "product_id" => "1"}
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = ?) ORDER BY "brands"."id" ASC LIMIT ?[0m  [[nil, "acme"], ["LIMIT", 1]]
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? ORDER BY "products"."name" ASC[0m  [["brand_id", 1]]
+  [1m[36mProduct Load (0.2ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? AND "products"."id" = ? ORDER BY "products"."name" ASC LIMIT ?[0m  [["brand_id", 1], ["id", 1], ["LIMIT", 1]]
+  [1m[36mReport Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "reports"."country" AS "reports_country" FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? AND NOT (("reports"."country" = ? OR "reports"."country" IS NULL)) GROUP BY "reports"."country" ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["country", ""], ["LIMIT", 100]]
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC[0m
+  [1m[36mReport Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["LIMIT", 1]]
+  [1m[36mReport Load (0.3ms)[0m  [1m[34mSELECT "reports".* FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["LIMIT", 100]]
+  Rendered search/index.html.erb within layouts/application (Duration: 3.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.3ms | GC: 0.0ms)
+Completed 200 OK in 11ms (Views: 4.4ms | ActiveRecord: 1.1ms (7 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.1ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 22:04:51.800997"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 22:04:51.800997"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProduct Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = ? AND "products"."brand_id" = ? LIMIT ?[0m  [["slug", "rocket-skates"], ["brand_id", 1], ["LIMIT", 1]]
+  [1m[36mProduct Create (0.1ms)[0m  [1m[32mINSERT INTO "products" ("brand_id", "category", "created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["brand_id", 1], ["category", nil], ["created_at", "2026-01-24 22:04:51.803219"], ["description", nil], ["name", "Rocket Skates"], ["slug", "rocket-skates"], ["updated_at", "2026-01-24 22:04:51.803219"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/search?brand=Acme&product_id=1" for 127.0.0.1 at 2026-01-24 22:04:51 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "product_id" => "1"}
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = ?) ORDER BY "brands"."id" ASC LIMIT ?[0m  [[nil, "acme"], ["LIMIT", 1]]
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? ORDER BY "products"."name" ASC[0m  [["brand_id", 1]]
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? AND "products"."id" = ? ORDER BY "products"."name" ASC LIMIT ?[0m  [["brand_id", 1], ["id", 1], ["LIMIT", 1]]
+  [1m[36mReport Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "reports"."country" AS "reports_country" FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? AND NOT (("reports"."country" = ? OR "reports"."country" IS NULL)) GROUP BY "reports"."country" ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["country", ""], ["LIMIT", 100]]
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC[0m
+  [1m[36mReport Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["LIMIT", 1]]
+  Rendered search/index.html.erb within layouts/application (Duration: 1.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.8ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 3.1ms | ActiveRecord: 0.6ms (6 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (1.0ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.5ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 22:09:27.323288"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 22:09:27.323288"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mReport Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "reports"[0m
+Started POST "/reports" for 127.0.0.1 at 2026-01-24 22:09:27 +0000
+Processing by ReportsController#create as HTML
+  Parameters: {"report" => {"brand_id" => "1", "title" => "Broken widget", "body_excerpt" => "Stopped working after a week.", "country" => "Canada"}}
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Load (0.8ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE "brands"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mReport Create (0.2ms)[0m  [1m[32mINSERT INTO "reports" ("body_excerpt", "brand_id", "confidence_score", "country", "created_at", "failure_date", "permalink", "product_id", "purchase_date", "raw_data", "reported_at", "source_id", "status", "title", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["body_excerpt", "Stopped working after a week."], ["brand_id", 1], ["confidence_score", nil], ["country", "Canada"], ["created_at", "2026-01-24 22:09:27.486849"], ["failure_date", nil], ["permalink", nil], ["product_id", nil], ["purchase_date", nil], ["raw_data", nil], ["reported_at", "2026-01-24 22:09:27.478529"], ["source_id", nil], ["status", nil], ["title", "Broken widget"], ["updated_at", "2026-01-24 22:09:27.486849"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Redirected to http://www.example.com/reports/1
+Completed 302 Found in 68ms (ActiveRecord: 3.0ms (2 queries, 0 cached) | GC: 28.6ms)
+  [1m[36mReport Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "reports"[0m
+  [1m[36mReport Load (0.1ms)[0m  [1m[34mSELECT "reports".* FROM "reports" ORDER BY "reports"."id" DESC LIMIT ?[0m  [["LIMIT", 1]]
+  [1m[36mEvidence Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "evidences" WHERE "evidences"."report_id" = ?[0m  [["report_id", 1]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.4ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 22:09:27.509421"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 22:09:27.509421"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mEvidence Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "evidences"[0m
+Started POST "/reports" for 127.0.0.1 at 2026-01-24 22:09:27 +0000
+Processing by ReportsController#create as HTML
+  Parameters: {"report" => {"brand_id" => "1", "title" => "Battery leak", "photo_url" => "https://example.com/photo.jpg"}}
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE "brands"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mReport Create (0.1ms)[0m  [1m[32mINSERT INTO "reports" ("body_excerpt", "brand_id", "confidence_score", "country", "created_at", "failure_date", "permalink", "product_id", "purchase_date", "raw_data", "reported_at", "source_id", "status", "title", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["body_excerpt", nil], ["brand_id", 1], ["confidence_score", nil], ["country", nil], ["created_at", "2026-01-24 22:09:27.514482"], ["failure_date", nil], ["permalink", nil], ["product_id", nil], ["purchase_date", nil], ["raw_data", nil], ["reported_at", "2026-01-24 22:09:27.513382"], ["source_id", nil], ["status", nil], ["title", "Battery leak"], ["updated_at", "2026-01-24 22:09:27.514482"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEvidence Create (0.5ms)[0m  [1m[32mINSERT INTO "evidences" ("created_at", "description", "kind", "report_id", "updated_at", "url") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 22:09:27.520231"], ["description", nil], ["kind", "photo"], ["report_id", 1], ["updated_at", "2026-01-24 22:09:27.520231"], ["url", "https://example.com/photo.jpg"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Redirected to http://www.example.com/reports/1
+Completed 302 Found in 10ms (ActiveRecord: 1.0ms (3 queries, 0 cached) | GC: 0.2ms)
+  [1m[36mEvidence Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "evidences"[0m
+  [1m[36mEvidence Load (0.3ms)[0m  [1m[34mSELECT "evidences".* FROM "evidences" ORDER BY "evidences"."id" DESC LIMIT ?[0m  [["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.3ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 22:09:27.531014"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 22:09:27.531014"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProduct Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = ? AND "products"."brand_id" = ? LIMIT ?[0m  [["slug", "rocket-skates"], ["brand_id", 1], ["LIMIT", 1]]
+  [1m[36mProduct Create (0.4ms)[0m  [1m[32mINSERT INTO "products" ("brand_id", "category", "created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["brand_id", 1], ["category", nil], ["created_at", "2026-01-24 22:09:27.542415"], ["description", nil], ["name", "Rocket Skates"], ["slug", "rocket-skates"], ["updated_at", "2026-01-24 22:09:27.542415"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/search?brand=Acme" for 127.0.0.1 at 2026-01-24 22:09:27 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme"}
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = ?) ORDER BY "brands"."id" ASC LIMIT ?[0m  [[nil, "acme"], ["LIMIT", 1]]
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? ORDER BY "products"."name" ASC[0m  [["brand_id", 1]]
+  [1m[36mReport Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "reports"."country" AS "reports_country" FROM "reports" WHERE "reports"."brand_id" = ? AND NOT (("reports"."country" = ? OR "reports"."country" IS NULL)) GROUP BY "reports"."country" ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["country", ""], ["LIMIT", 100]]
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC[0m
+  [1m[36mReport Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "reports" WHERE "reports"."brand_id" = ? LIMIT ?[0m  [["brand_id", 1], ["LIMIT", 1]]
+  Rendered search/index.html.erb within layouts/application (Duration: 13.0ms | GC: 2.5ms)
+  Rendered layout layouts/application.html.erb (Duration: 14.2ms | GC: 2.5ms)
+Completed 200 OK in 26ms (Views: 17.6ms | ActiveRecord: 0.7ms (5 queries, 0 cached) | GC: 3.3ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.2ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 22:09:27.578661"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 22:09:27.578661"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProduct Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = ? AND "products"."brand_id" = ? LIMIT ?[0m  [["slug", "rocket-skates"], ["brand_id", 1], ["LIMIT", 1]]
+  [1m[36mProduct Create (0.1ms)[0m  [1m[32mINSERT INTO "products" ("brand_id", "category", "created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["brand_id", 1], ["category", nil], ["created_at", "2026-01-24 22:09:27.581230"], ["description", nil], ["name", "Rocket Skates"], ["slug", "rocket-skates"], ["updated_at", "2026-01-24 22:09:27.581230"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mReport Create (1.4ms)[0m  [1m[32mINSERT INTO "reports" ("body_excerpt", "brand_id", "confidence_score", "country", "created_at", "failure_date", "permalink", "product_id", "purchase_date", "raw_data", "reported_at", "source_id", "status", "title", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["body_excerpt", nil], ["brand_id", 1], ["confidence_score", nil], ["country", "Canada"], ["created_at", "2026-01-24 22:09:27.582585"], ["failure_date", nil], ["permalink", nil], ["product_id", 1], ["purchase_date", nil], ["raw_data", nil], ["reported_at", nil], ["source_id", nil], ["status", nil], ["title", "Fail"], ["updated_at", "2026-01-24 22:09:27.582585"]]
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/search?brand=Acme&product_id=1" for 127.0.0.1 at 2026-01-24 22:09:27 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "product_id" => "1"}
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = ?) ORDER BY "brands"."id" ASC LIMIT ?[0m  [[nil, "acme"], ["LIMIT", 1]]
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? ORDER BY "products"."name" ASC[0m  [["brand_id", 1]]
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? AND "products"."id" = ? ORDER BY "products"."name" ASC LIMIT ?[0m  [["brand_id", 1], ["id", 1], ["LIMIT", 1]]
+  [1m[36mReport Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "reports"."country" AS "reports_country" FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? AND NOT (("reports"."country" = ? OR "reports"."country" IS NULL)) GROUP BY "reports"."country" ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["country", ""], ["LIMIT", 100]]
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC[0m
+  [1m[36mReport Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["LIMIT", 1]]
+  [1m[36mReport Load (0.1ms)[0m  [1m[34mSELECT "reports".* FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["LIMIT", 100]]
+  Rendered search/index.html.erb within layouts/application (Duration: 2.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 2.5ms | GC: 0.0ms)
+Completed 200 OK in 6ms (Views: 2.6ms | ActiveRecord: 0.7ms (7 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.1ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 22:09:27.596876"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 22:09:27.596876"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProduct Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = ? AND "products"."brand_id" = ? LIMIT ?[0m  [["slug", "rocket-skates"], ["brand_id", 1], ["LIMIT", 1]]
+  [1m[36mProduct Create (0.3ms)[0m  [1m[32mINSERT INTO "products" ("brand_id", "category", "created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["brand_id", 1], ["category", nil], ["created_at", "2026-01-24 22:09:27.598895"], ["description", nil], ["name", "Rocket Skates"], ["slug", "rocket-skates"], ["updated_at", "2026-01-24 22:09:27.598895"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/search?brand=Acme&product_id=1" for 127.0.0.1 at 2026-01-24 22:09:27 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "product_id" => "1"}
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = ?) ORDER BY "brands"."id" ASC LIMIT ?[0m  [[nil, "acme"], ["LIMIT", 1]]
+  [1m[36mProduct Load (0.2ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? ORDER BY "products"."name" ASC[0m  [["brand_id", 1]]
+  [1m[36mProduct Load (0.2ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? AND "products"."id" = ? ORDER BY "products"."name" ASC LIMIT ?[0m  [["brand_id", 1], ["id", 1], ["LIMIT", 1]]
+  [1m[36mReport Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "reports"."country" AS "reports_country" FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? AND NOT (("reports"."country" = ? OR "reports"."country" IS NULL)) GROUP BY "reports"."country" ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["country", ""], ["LIMIT", 100]]
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC[0m
+  [1m[36mReport Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["LIMIT", 1]]
+  Rendered search/index.html.erb within layouts/application (Duration: 1.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 1.9ms | GC: 0.0ms)
+Completed 200 OK in 8ms (Views: 2.2ms | ActiveRecord: 0.8ms (6 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (1.6ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.3ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 22:18:59.877144"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 22:18:59.877144"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProduct Exists? (0.4ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = ? AND "products"."brand_id" = ? LIMIT ?[0m  [["slug", "rocket-skates"], ["brand_id", 1], ["LIMIT", 1]]
+  [1m[36mProduct Create (0.3ms)[0m  [1m[32mINSERT INTO "products" ("brand_id", "category", "created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["brand_id", 1], ["category", nil], ["created_at", "2026-01-24 22:18:59.891780"], ["description", nil], ["name", "Rocket Skates"], ["slug", "rocket-skates"], ["updated_at", "2026-01-24 22:18:59.891780"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mReport Create (0.4ms)[0m  [1m[32mINSERT INTO "reports" ("body_excerpt", "brand_id", "confidence_score", "country", "created_at", "failure_date", "permalink", "product_id", "purchase_date", "raw_data", "reported_at", "source_id", "status", "title", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["body_excerpt", nil], ["brand_id", 1], ["confidence_score", nil], ["country", "Canada"], ["created_at", "2026-01-24 22:18:59.908816"], ["failure_date", nil], ["permalink", nil], ["product_id", 1], ["purchase_date", nil], ["raw_data", nil], ["reported_at", nil], ["source_id", nil], ["status", nil], ["title", "Fail"], ["updated_at", "2026-01-24 22:18:59.908816"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.3ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1[0m  [[nil, "schema_sha1"]]
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.6ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 22:19:27.575338"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 22:19:27.575338"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mReport Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "reports"[0m
+Started POST "/reports" for 127.0.0.1 at 2026-01-24 22:19:27 +0000
+Processing by ReportsController#create as HTML
+  Parameters: {"report" => {"brand_id" => "1", "title" => "Broken widget", "body_excerpt" => "Stopped working after a week.", "country" => "Canada"}}
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Load (0.4ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE "brands"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mReport Create (0.4ms)[0m  [1m[32mINSERT INTO "reports" ("body_excerpt", "brand_id", "confidence_score", "country", "created_at", "failure_date", "permalink", "product_id", "purchase_date", "raw_data", "reported_at", "source_id", "status", "title", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["body_excerpt", "Stopped working after a week."], ["brand_id", 1], ["confidence_score", nil], ["country", "Canada"], ["created_at", "2026-01-24 22:19:27.692774"], ["failure_date", nil], ["permalink", nil], ["product_id", nil], ["purchase_date", nil], ["raw_data", nil], ["reported_at", "2026-01-24 22:19:27.687373"], ["source_id", nil], ["status", nil], ["title", "Broken widget"], ["updated_at", "2026-01-24 22:19:27.692774"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Redirected to http://www.example.com/reports/1
+Completed 302 Found in 48ms (ActiveRecord: 1.2ms (2 queries, 0 cached) | GC: 17.7ms)
+  [1m[36mReport Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "reports"[0m
+  [1m[36mReport Load (0.2ms)[0m  [1m[34mSELECT "reports".* FROM "reports" ORDER BY "reports"."id" DESC LIMIT ?[0m  [["LIMIT", 1]]
+  [1m[36mEvidence Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "evidences" WHERE "evidences"."report_id" = ?[0m  [["report_id", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.7ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.1ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 22:19:27.715058"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 22:19:27.715058"]]
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mEvidence Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "evidences"[0m
+Started POST "/reports" for 127.0.0.1 at 2026-01-24 22:19:27 +0000
+Processing by ReportsController#create as HTML
+  Parameters: {"report" => {"brand_id" => "1", "title" => "Battery leak", "photo_url" => "https://example.com/photo.jpg"}}
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE "brands"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+  [1m[36mReport Create (0.1ms)[0m  [1m[32mINSERT INTO "reports" ("body_excerpt", "brand_id", "confidence_score", "country", "created_at", "failure_date", "permalink", "product_id", "purchase_date", "raw_data", "reported_at", "source_id", "status", "title", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["body_excerpt", nil], ["brand_id", 1], ["confidence_score", nil], ["country", nil], ["created_at", "2026-01-24 22:19:27.719633"], ["failure_date", nil], ["permalink", nil], ["product_id", nil], ["purchase_date", nil], ["raw_data", nil], ["reported_at", "2026-01-24 22:19:27.718269"], ["source_id", nil], ["status", nil], ["title", "Battery leak"], ["updated_at", "2026-01-24 22:19:27.719633"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mEvidence Create (0.8ms)[0m  [1m[32mINSERT INTO "evidences" ("created_at", "description", "kind", "report_id", "updated_at", "url") VALUES (?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 22:19:27.724571"], ["description", nil], ["kind", "photo"], ["report_id", 1], ["updated_at", "2026-01-24 22:19:27.724571"], ["url", "https://example.com/photo.jpg"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Redirected to http://www.example.com/reports/1
+Completed 302 Found in 9ms (ActiveRecord: 1.3ms (3 queries, 0 cached) | GC: 0.4ms)
+  [1m[36mEvidence Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "evidences"[0m
+  [1m[36mEvidence Load (0.4ms)[0m  [1m[34mSELECT "evidences".* FROM "evidences" ORDER BY "evidences"."id" DESC LIMIT ?[0m  [["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.3ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 22:19:27.736262"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 22:19:27.736262"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProduct Exists? (0.9ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = ? AND "products"."brand_id" = ? LIMIT ?[0m  [["slug", "rocket-skates"], ["brand_id", 1], ["LIMIT", 1]]
+  [1m[36mProduct Create (0.1ms)[0m  [1m[32mINSERT INTO "products" ("brand_id", "category", "created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["brand_id", 1], ["category", nil], ["created_at", "2026-01-24 22:19:27.747732"], ["description", nil], ["name", "Rocket Skates"], ["slug", "rocket-skates"], ["updated_at", "2026-01-24 22:19:27.747732"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/search?brand=Acme" for 127.0.0.1 at 2026-01-24 22:19:27 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme"}
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = ?) ORDER BY "brands"."id" ASC LIMIT ?[0m  [[nil, "acme"], ["LIMIT", 1]]
+  [1m[36mProduct Load (0.2ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? ORDER BY "products"."name" ASC[0m  [["brand_id", 1]]
+  [1m[36mReport Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "reports"."country" AS "reports_country" FROM "reports" WHERE "reports"."brand_id" = ? AND NOT (("reports"."country" = ? OR "reports"."country" IS NULL)) GROUP BY "reports"."country" ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["country", ""], ["LIMIT", 100]]
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC[0m
+  [1m[36mReport Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "reports" WHERE "reports"."brand_id" = ? LIMIT ?[0m  [["brand_id", 1], ["LIMIT", 1]]
+  Rendered search/index.html.erb within layouts/application (Duration: 13.6ms | GC: 2.2ms)
+  Rendered layout layouts/application.html.erb (Duration: 15.4ms | GC: 2.2ms)
+Completed 200 OK in 28ms (Views: 18.2ms | ActiveRecord: 0.8ms (5 queries, 0 cached) | GC: 2.9ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.3ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.2ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 22:19:27.784038"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 22:19:27.784038"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProduct Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = ? AND "products"."brand_id" = ? LIMIT ?[0m  [["slug", "rocket-skates"], ["brand_id", 1], ["LIMIT", 1]]
+  [1m[36mProduct Create (0.1ms)[0m  [1m[32mINSERT INTO "products" ("brand_id", "category", "created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["brand_id", 1], ["category", nil], ["created_at", "2026-01-24 22:19:27.786025"], ["description", nil], ["name", "Rocket Skates"], ["slug", "rocket-skates"], ["updated_at", "2026-01-24 22:19:27.786025"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mReport Create (0.3ms)[0m  [1m[32mINSERT INTO "reports" ("body_excerpt", "brand_id", "confidence_score", "country", "created_at", "failure_date", "permalink", "product_id", "purchase_date", "raw_data", "reported_at", "source_id", "status", "title", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["body_excerpt", nil], ["brand_id", 1], ["confidence_score", nil], ["country", "Canada"], ["created_at", "2026-01-24 22:19:27.787262"], ["failure_date", nil], ["permalink", nil], ["product_id", 1], ["purchase_date", nil], ["raw_data", nil], ["reported_at", nil], ["source_id", nil], ["status", nil], ["title", "Fail"], ["updated_at", "2026-01-24 22:19:27.787262"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/search?brand=Acme&product_id=1" for 127.0.0.1 at 2026-01-24 22:19:27 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "product_id" => "1"}
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = ?) ORDER BY "brands"."id" ASC LIMIT ?[0m  [[nil, "acme"], ["LIMIT", 1]]
+  [1m[36mProduct Load (0.2ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? ORDER BY "products"."name" ASC[0m  [["brand_id", 1]]
+  [1m[36mProduct Load (0.2ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? AND "products"."id" = ? ORDER BY "products"."name" ASC LIMIT ?[0m  [["brand_id", 1], ["id", 1], ["LIMIT", 1]]
+  [1m[36mReport Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "reports"."country" AS "reports_country" FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? AND NOT (("reports"."country" = ? OR "reports"."country" IS NULL)) GROUP BY "reports"."country" ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["country", ""], ["LIMIT", 100]]
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC[0m
+  [1m[36mReport Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["LIMIT", 1]]
+  [1m[36mReport Load (0.3ms)[0m  [1m[34mSELECT "reports".* FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["LIMIT", 100]]
+  Rendered search/index.html.erb within layouts/application (Duration: 3.6ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.4ms | GC: 0.0ms)
+Completed 200 OK in 11ms (Views: 4.6ms | ActiveRecord: 1.2ms (7 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mBrand Exists? (0.6ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."name" = ? LIMIT ?[0m  [["name", "Acme"], ["LIMIT", 1]]
+  [1m[36mBrand Exists? (0.2ms)[0m  [1m[34mSELECT 1 AS one FROM "brands" WHERE "brands"."slug" = ? LIMIT ?[0m  [["slug", "acme"], ["LIMIT", 1]]
+  [1m[36mBrand Create (0.1ms)[0m  [1m[32mINSERT INTO "brands" ("created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?) RETURNING "id"[0m  [["created_at", "2026-01-24 22:19:27.807518"], ["description", nil], ["name", "Acme"], ["slug", "acme"], ["updated_at", "2026-01-24 22:19:27.807518"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mSAVEPOINT active_record_1[0m
+  [1m[36mProduct Exists? (0.5ms)[0m  [1m[34mSELECT 1 AS one FROM "products" WHERE "products"."slug" = ? AND "products"."brand_id" = ? LIMIT ?[0m  [["slug", "rocket-skates"], ["brand_id", 1], ["LIMIT", 1]]
+  [1m[36mProduct Create (0.2ms)[0m  [1m[32mINSERT INTO "products" ("brand_id", "category", "created_at", "description", "name", "slug", "updated_at") VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING "id"[0m  [["brand_id", 1], ["category", nil], ["created_at", "2026-01-24 22:19:27.810407"], ["description", nil], ["name", "Rocket Skates"], ["slug", "rocket-skates"], ["updated_at", "2026-01-24 22:19:27.810407"]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mRELEASE SAVEPOINT active_record_1[0m
+Started GET "/search?brand=Acme&product_id=1" for 127.0.0.1 at 2026-01-24 22:19:27 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "product_id" => "1"}
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = ?) ORDER BY "brands"."id" ASC LIMIT ?[0m  [[nil, "acme"], ["LIMIT", 1]]
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? ORDER BY "products"."name" ASC[0m  [["brand_id", 1]]
+  [1m[36mProduct Load (0.1ms)[0m  [1m[34mSELECT "products".* FROM "products" WHERE "products"."brand_id" = ? AND "products"."id" = ? ORDER BY "products"."name" ASC LIMIT ?[0m  [["brand_id", 1], ["id", 1], ["LIMIT", 1]]
+  [1m[36mReport Count (0.2ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "reports"."country" AS "reports_country" FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? AND NOT (("reports"."country" = ? OR "reports"."country" IS NULL)) GROUP BY "reports"."country" ORDER BY "reports"."reported_at" DESC LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["country", ""], ["LIMIT", 100]]
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC[0m
+  [1m[36mReport Exists? (0.1ms)[0m  [1m[34mSELECT 1 AS one FROM "reports" WHERE "reports"."brand_id" = ? AND "reports"."product_id" = ? LIMIT ?[0m  [["brand_id", 1], ["product_id", 1], ["LIMIT", 1]]
+  Rendered search/index.html.erb within layouts/application (Duration: 2.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.3ms | GC: 0.0ms)
+Completed 200 OK in 9ms (Views: 3.6ms | ActiveRecord: 0.7ms (6 queries, 0 cached) | GC: 0.0ms)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mBEGIN deferred TRANSACTION[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[31mROLLBACK TRANSACTION[0m

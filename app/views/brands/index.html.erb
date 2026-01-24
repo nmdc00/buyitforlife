@@ -1,0 +1,57 @@
+<section class="landing-hero">
+  <div class="landing-hero__copy">
+    <h1>Product quality intelligence, mapped.</h1>
+    <p>Explore global report signals by brand and product. Search a brand to see where reports originate.</p>
+
+    <div class="search-form">
+      <%= form_with url: search_path, method: :get, local: true do |form| %>
+        <div class="search-form__row">
+          <div class="search-field">
+            <%= form.label :brand, "Search a brand" %>
+            <%= form.text_field :brand, list: "brand-options", placeholder: "e.g. Acme", autocomplete: "off" %>
+            <datalist id="brand-options">
+              <% @brands.each do |brand| %>
+                <option value="<%= brand.name %>"></option>
+              <% end %>
+            </datalist>
+          </div>
+        </div>
+        <div class="search-form__actions">
+          <%= form.submit "Search" %>
+          <span class="search-form__hint">Or browse the brand list below.</span>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="brand-actions">
+      <%= link_to "View all reports", reports_path %>
+      <%= link_to "Submit a report", new_report_path %>
+    </div>
+  </div>
+
+</section>
+
+<section class="search-globe">
+  <div class="globe-card">
+    <div
+      class="globe-canvas"
+      data-globe="true"
+      data-pins="[]"
+      data-unknowns="[]"
+      aria-label="Rotating world"
+      role="img"></div>
+    <div class="globe-caption">Live quality signals</div>
+  </div>
+</section>
+
+<section class="brand-grid">
+  <h2>Brand directory</h2>
+  <ul class="brand-grid__list">
+    <% @brands.each do |brand| %>
+      <li>
+        <%= link_to brand.name, brand_path(brand) %>
+        <span class="brand-grid__count"><%= brand.reports.count %> reports</span>
+      </li>
+    <% end %>
+  </ul>
+</section>

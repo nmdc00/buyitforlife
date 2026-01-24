@@ -1,0 +1,1016 @@
+Started GET "/" for 127.0.0.1 at 2026-01-24 22:05:27 +0000
+  [1m[35m (73.9ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY) /*application='ProductQualityDb'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='ProductQualityDb'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ProductQualityDb'*/[0m
+  
+ActiveRecord::PendingMigrationError (
+
+Migrations are pending. To resolve this issue, run:
+
+        bin/rails db:migrate
+
+You have 7 pending migrations:
+
+db/migrate/20260124210000_create_brands.rb
+db/migrate/20260124210100_create_products.rb
+db/migrate/20260124210200_create_sources.rb
+db/migrate/20260124210300_create_reports.rb
+db/migrate/20260124210400_create_evidences.rb
+db/migrate/20260124210500_create_events.rb
+db/migrate/20260124220000_add_country_to_reports.rb
+
+
+):
+  
+activerecord (8.1.2) lib/active_record/migration.rb:743:in 'ActiveRecord::Migration.check_pending_migrations'
+activerecord (8.1.2) lib/active_record/migration.rb:660:in 'block (2 levels) in ActiveRecord::Migration::CheckPending#call'
+activesupport (8.1.2) lib/active_support/file_update_checker.rb:88:in 'ActiveSupport::FileUpdateChecker#execute'
+activerecord (8.1.2) lib/active_record/migration.rb:665:in 'block in ActiveRecord::Migration::CheckPending#call'
+activerecord (8.1.2) lib/active_record/migration.rb:657:in 'Thread::Mutex#synchronize'
+activerecord (8.1.2) lib/active_record/migration.rb:657:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.2) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.2) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.2.1) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.2.1) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.2) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.2) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.1) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/remote_ip.rb:98:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.4) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.4) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.2) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.2) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.1) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.4) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/host_authorization.rb:143:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.2) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (7.2.0) lib/puma/configuration.rb:296:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (7.2.0) lib/puma/request.rb:103:in 'block in Puma::Request#handle_request'
+puma (7.2.0) lib/puma/thread_pool.rb:355:in 'Puma::ThreadPool#with_force_shutdown'
+puma (7.2.0) lib/puma/request.rb:102:in 'Puma::Request#handle_request'
+puma (7.2.0) lib/puma/server.rb:503:in 'Puma::Server#process_client'
+puma (7.2.0) lib/puma/server.rb:262:in 'block in Puma::Server#run'
+puma (7.2.0) lib/puma/thread_pool.rb:182:in 'block in Puma::ThreadPool#spawn_thread'
+Started GET "/favicon.ico" for 127.0.0.1 at 2026-01-24 22:05:28 +0000
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ProductQualityDb'*/[0m
+  
+ActiveRecord::PendingMigrationError (
+
+Migrations are pending. To resolve this issue, run:
+
+        bin/rails db:migrate
+
+You have 7 pending migrations:
+
+db/migrate/20260124210000_create_brands.rb
+db/migrate/20260124210100_create_products.rb
+db/migrate/20260124210200_create_sources.rb
+db/migrate/20260124210300_create_reports.rb
+db/migrate/20260124210400_create_evidences.rb
+db/migrate/20260124210500_create_events.rb
+db/migrate/20260124220000_add_country_to_reports.rb
+
+
+):
+  
+activerecord (8.1.2) lib/active_record/migration.rb:743:in 'ActiveRecord::Migration.check_pending_migrations'
+activerecord (8.1.2) lib/active_record/migration.rb:660:in 'block (2 levels) in ActiveRecord::Migration::CheckPending#call'
+activesupport (8.1.2) lib/active_support/file_update_checker.rb:88:in 'ActiveSupport::FileUpdateChecker#execute'
+activerecord (8.1.2) lib/active_record/migration.rb:665:in 'block in ActiveRecord::Migration::CheckPending#call'
+activerecord (8.1.2) lib/active_record/migration.rb:657:in 'Thread::Mutex#synchronize'
+activerecord (8.1.2) lib/active_record/migration.rb:657:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.1.2) lib/active_support/callbacks.rb:101:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.1.2) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.2.1) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.2.1) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.1.2) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.1.2) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+propshaft (1.3.1) lib/propshaft/quiet_assets.rb:11:in 'Propshaft::QuietAssets#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/remote_ip.rb:98:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.4) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.4) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+activesupport (8.1.2) lib/active_support/cache/strategy/local_cache_middleware.rb:30:in 'ActiveSupport::Cache::Strategy::LocalCache::Middleware#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.1.2) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/executor.rb:20:in 'ActionDispatch::Executor#call'
+propshaft (1.3.1) lib/propshaft/server.rb:37:in 'Propshaft::Server#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.4) lib/rack/sendfile.rb:131:in 'Rack::Sendfile#call'
+actionpack (8.1.2) lib/action_dispatch/middleware/host_authorization.rb:143:in 'ActionDispatch::HostAuthorization#call'
+railties (8.1.2) lib/rails/engine.rb:534:in 'Rails::Engine#call'
+puma (7.2.0) lib/puma/configuration.rb:296:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (7.2.0) lib/puma/request.rb:103:in 'block in Puma::Request#handle_request'
+puma (7.2.0) lib/puma/thread_pool.rb:355:in 'Puma::ThreadPool#with_force_shutdown'
+puma (7.2.0) lib/puma/request.rb:102:in 'Puma::Request#handle_request'
+puma (7.2.0) lib/puma/server.rb:503:in 'Puma::Server#process_client'
+puma (7.2.0) lib/puma/server.rb:262:in 'block in Puma::Server#run'
+puma (7.2.0) lib/puma/thread_pool.rb:182:in 'block in Puma::ThreadPool#spawn_thread'
+Started POST "/rails/actions" for 127.0.0.1 at 2026-01-24 22:05:30 +0000
+  [1m[36mActiveRecord::InternalMetadata Load (2.8ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='ProductQualityDb'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (117.5ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2026-01-24 22:05:30.216101', '2026-01-24 22:05:30.216107') RETURNING "key" /*application='ProductQualityDb'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ProductQualityDb'*/[0m
+Migrating to CreateBrands (20260124210000)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ProductQualityDb'*/[0m
+  [1m[35m (2.8ms)[0m  [1m[35mCREATE TABLE "brands" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "name" varchar NOT NULL, "slug" varchar NOT NULL, "description" text, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='ProductQualityDb'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_brands_on_name" ON "brands" ("name") /*application='ProductQualityDb'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_brands_on_slug" ON "brands" ("slug") /*application='ProductQualityDb'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260124210000') RETURNING "version" /*application='ProductQualityDb'*/[0m
+  [1m[36mTRANSACTION (1.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ProductQualityDb'*/[0m
+Migrating to CreateProducts (20260124210100)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ProductQualityDb'*/[0m
+  [1m[35m (2.0ms)[0m  [1m[35mCREATE TABLE "products" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "brand_id" integer NOT NULL, "name" varchar NOT NULL, "slug" varchar NOT NULL, "category" varchar, "description" text, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_f3b4d49caa"
+FOREIGN KEY ("brand_id")
+  REFERENCES "brands" ("id")
+) /*application='ProductQualityDb'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_products_on_brand_id" ON "products" ("brand_id") /*application='ProductQualityDb'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_products_on_brand_id_and_slug" ON "products" ("brand_id", "slug") /*application='ProductQualityDb'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260124210100') RETURNING "version" /*application='ProductQualityDb'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ProductQualityDb'*/[0m
+Migrating to CreateSources (20260124210200)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ProductQualityDb'*/[0m
+  [1m[35m (3.4ms)[0m  [1m[35mCREATE TABLE "sources" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "source_type" varchar NOT NULL, "external_id" varchar, "url" varchar, "author" varchar, "created_at_source" datetime(6), "metadata" json, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='ProductQualityDb'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mCREATE UNIQUE INDEX "index_sources_on_source_type_and_external_id" ON "sources" ("source_type", "external_id") /*application='ProductQualityDb'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.3ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260124210200') RETURNING "version" /*application='ProductQualityDb'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ProductQualityDb'*/[0m
+Migrating to CreateReports (20260124210300)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ProductQualityDb'*/[0m
+  [1m[35m (2.1ms)[0m  [1m[35mCREATE TABLE "reports" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "brand_id" integer NOT NULL, "product_id" integer, "source_id" integer, "title" varchar, "body_excerpt" text, "permalink" varchar, "reported_at" datetime(6), "purchase_date" date, "failure_date" date, "confidence_score" integer, "status" varchar, "raw_data" json, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_27994dbca1"
+FOREIGN KEY ("brand_id")
+  REFERENCES "brands" ("id")
+, CONSTRAINT "fk_rails_17f0e3f3a9"
+FOREIGN KEY ("product_id")
+  REFERENCES "products" ("id")
+, CONSTRAINT "fk_rails_d459f8b8b1"
+FOREIGN KEY ("source_id")
+  REFERENCES "sources" ("id")
+) /*application='ProductQualityDb'*/[0m
+  [1m[35m (0.4ms)[0m  [1m[35mCREATE INDEX "index_reports_on_brand_id" ON "reports" ("brand_id") /*application='ProductQualityDb'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE INDEX "index_reports_on_product_id" ON "reports" ("product_id") /*application='ProductQualityDb'*/[0m
+  [1m[35m (0.3ms)[0m  [1m[35mCREATE INDEX "index_reports_on_source_id" ON "reports" ("source_id") /*application='ProductQualityDb'*/[0m
+  [1m[35m (0.8ms)[0m  [1m[35mCREATE INDEX "index_reports_on_reported_at" ON "reports" ("reported_at") /*application='ProductQualityDb'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_reports_on_brand_id_and_product_id_and_reported_at" ON "reports" ("brand_id", "product_id", "reported_at") /*application='ProductQualityDb'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.3ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260124210300') RETURNING "version" /*application='ProductQualityDb'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ProductQualityDb'*/[0m
+Migrating to CreateEvidences (20260124210400)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ProductQualityDb'*/[0m
+  [1m[35m (3.1ms)[0m  [1m[35mCREATE TABLE "evidences" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "report_id" integer NOT NULL, "kind" varchar NOT NULL, "url" varchar, "description" text, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_6999ba6864"
+FOREIGN KEY ("report_id")
+  REFERENCES "reports" ("id")
+) /*application='ProductQualityDb'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_evidences_on_report_id" ON "evidences" ("report_id") /*application='ProductQualityDb'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260124210400') RETURNING "version" /*application='ProductQualityDb'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ProductQualityDb'*/[0m
+Migrating to CreateEvents (20260124210500)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ProductQualityDb'*/[0m
+  [1m[35m (1.6ms)[0m  [1m[35mCREATE TABLE "events" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "brand_id" integer NOT NULL, "product_id" integer, "kind" varchar NOT NULL, "occurred_on" date, "description" text, "source_url" varchar, "confidence_score" integer, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_ea818c4ce1"
+FOREIGN KEY ("brand_id")
+  REFERENCES "brands" ("id")
+, CONSTRAINT "fk_rails_d73beeedb1"
+FOREIGN KEY ("product_id")
+  REFERENCES "products" ("id")
+) /*application='ProductQualityDb'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_events_on_brand_id" ON "events" ("brand_id") /*application='ProductQualityDb'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_events_on_product_id" ON "events" ("product_id") /*application='ProductQualityDb'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.2ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260124210500') RETURNING "version" /*application='ProductQualityDb'*/[0m
+  [1m[36mTRANSACTION (0.8ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ProductQualityDb'*/[0m
+Migrating to AddCountryToReports (20260124220000)
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='ProductQualityDb'*/[0m
+  [1m[35m (4.7ms)[0m  [1m[35mALTER TABLE "reports" ADD "country" varchar /*application='ProductQualityDb'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_reports_on_country" ON "reports" ("country") /*application='ProductQualityDb'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.4ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20260124220000') RETURNING "version" /*application='ProductQualityDb'*/[0m
+  [1m[36mTRANSACTION (0.3ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='ProductQualityDb'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ProductQualityDb'*/[0m
+Started GET "/" for 127.0.0.1 at 2026-01-24 22:05:30 +0000
+  [1m[36mActiveRecord::SchemaMigration Load (0.2ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ProductQualityDb'*/[0m
+Processing by BrandsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering brands/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='brands'*/[0m
+  ↳ app/views/brands/index.html.erb:11
+  Rendered brands/index.html.erb within layouts/application (Duration: 3.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 22.0ms | GC: 0.0ms)
+Completed 200 OK in 80ms (Views: 24.5ms | ActiveRecord: 1.9ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/reports" for 127.0.0.1 at 2026-01-24 22:05:33 +0000
+Processing by ReportsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reports/index.html.erb within layouts/application
+  [1m[36mReport Load (0.4ms)[0m  [1m[34mSELECT "reports".* FROM "reports" ORDER BY "reports"."reported_at" DESC LIMIT 200 /*action='index',application='ProductQualityDb',controller='reports'*/[0m
+  ↳ app/views/reports/index.html.erb:20
+  Rendered reports/index.html.erb within layouts/application (Duration: 23.8ms | GC: 2.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 101.6ms | GC: 5.6ms)
+Completed 200 OK in 158ms (Views: 102.7ms | ActiveRecord: 0.8ms (1 query, 0 cached) | GC: 7.6ms)
+
+
+Started GET "/brands" for 127.0.0.1 at 2026-01-24 22:05:34 +0000
+Processing by BrandsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering brands/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='brands'*/[0m
+  ↳ app/views/brands/index.html.erb:11
+  Rendered brands/index.html.erb within layouts/application (Duration: 6.0ms | GC: 1.6ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.4ms | GC: 1.6ms)
+Completed 200 OK in 14ms (Views: 11.3ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 3.5ms)
+
+
+Started GET "/search" for 127.0.0.1 at 2026-01-24 22:05:35 +0000
+Processing by SearchController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.4ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 14.2ms | GC: 4.5ms)
+  Rendered layout layouts/application.html.erb (Duration: 19.9ms | GC: 7.4ms)
+Completed 200 OK in 31ms (Views: 23.7ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 12.7ms)
+
+
+Started GET "/search?brand=Toyota&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:05:39 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Toyota", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'toyota') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:29:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%toyota%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:30:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 8.9ms | GC: 4.5ms)
+  Rendered layout layouts/application.html.erb (Duration: 12.2ms | GC: 5.9ms)
+Completed 200 OK in 27ms (Views: 13.1ms | ActiveRecord: 1.3ms (3 queries, 0 cached) | GC: 11.3ms)
+
+
+Started GET "/search?brand=Toyota&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:05:41 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Toyota", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'toyota') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:29:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%toyota%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:30:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 7.9ms | GC: 3.5ms)
+  Rendered layout layouts/application.html.erb (Duration: 19.6ms | GC: 7.3ms)
+Completed 200 OK in 34ms (Views: 21.7ms | ActiveRecord: 0.6ms (3 queries, 0 cached) | GC: 11.0ms)
+
+
+Started GET "/search?brand=Toyota&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:05:43 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Toyota", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'toyota') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:29:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.4ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%toyota%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:30:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 3.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.7ms | GC: 0.0ms)
+Completed 200 OK in 30ms (Views: 8.3ms | ActiveRecord: 0.8ms (3 queries, 0 cached) | GC: 15.6ms)
+
+
+Started GET "/search?brand=Toyota&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:05:43 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Toyota", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'toyota') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:29:in 'SearchController#find_brand'
+  [1m[36mBrand Load (1.0ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%toyota%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:30:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 3.6ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.5ms | GC: 0.0ms)
+Completed 200 OK in 21ms (Views: 6.4ms | ActiveRecord: 3.2ms (3 queries, 0 cached) | GC: 0.9ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-01-24 22:05:47 +0000
+Processing by BrandsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering brands/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='brands'*/[0m
+  ↳ app/views/brands/index.html.erb:11
+  Rendered brands/index.html.erb within layouts/application (Duration: 2.6ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.5ms | GC: 0.0ms)
+Completed 200 OK in 8ms (Views: 6.7ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 1.1ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-01-24 22:08:28 +0000
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ProductQualityDb'*/[0m
+Processing by BrandsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering brands/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='brands'*/[0m
+  ↳ app/views/brands/index.html.erb:14
+  Rendered brands/index.html.erb within layouts/application (Duration: 11.6ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 20.0ms | GC: 0.0ms)
+Completed 200 OK in 48ms (Views: 23.3ms | ActiveRecord: 2.5ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-01-24 22:08:32 +0000
+Processing by BrandsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering brands/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='brands'*/[0m
+  ↳ app/views/brands/index.html.erb:14
+  Rendered brands/index.html.erb within layouts/application (Duration: 6.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 11.2ms | GC: 0.0ms)
+Completed 200 OK in 14ms (Views: 12.8ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/reports" for 127.0.0.1 at 2026-01-24 22:08:36 +0000
+Processing by ReportsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reports/index.html.erb within layouts/application
+  [1m[36mReport Load (0.4ms)[0m  [1m[34mSELECT "reports".* FROM "reports" ORDER BY "reports"."reported_at" DESC LIMIT 200 /*action='index',application='ProductQualityDb',controller='reports'*/[0m
+  ↳ app/views/reports/index.html.erb:20
+  Rendered reports/index.html.erb within layouts/application (Duration: 7.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.8ms | GC: 0.0ms)
+Completed 200 OK in 21ms (Views: 11.2ms | ActiveRecord: 0.8ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/brands" for 127.0.0.1 at 2026-01-24 22:08:37 +0000
+Processing by BrandsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering brands/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='brands'*/[0m
+  ↳ app/views/brands/index.html.erb:14
+  Rendered brands/index.html.erb within layouts/application (Duration: 5.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.5ms | GC: 0.0ms)
+Completed 200 OK in 12ms (Views: 11.0ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/search?brand=Acme&commit=Search" for 127.0.0.1 at 2026-01-24 22:08:41 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search"}
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:29:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:30:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 5.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.8ms | GC: 0.0ms)
+Completed 200 OK in 19ms (Views: 9.1ms | ActiveRecord: 1.2ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/search?brand=Acme&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:08:43 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:29:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:30:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 4.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.7ms | GC: 0.0ms)
+Completed 200 OK in 14ms (Views: 6.4ms | ActiveRecord: 0.8ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/.well-known/appspecific/com.chrome.devtools.json" for 127.0.0.1 at 2026-01-24 22:08:46 +0000
+  
+ActionController::RoutingError (No route matches [GET] "/.well-known/appspecific/com.chrome.devtools.json"):
+  
+Started GET "/search?brand=Acme&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:08:50 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:29:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.6ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:30:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 4.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.6ms | GC: 0.0ms)
+Completed 200 OK in 16ms (Views: 7.7ms | ActiveRecord: 1.1ms (3 queries, 0 cached) | GC: 0.2ms)
+
+
+Started GET "/.well-known/appspecific/com.chrome.devtools.json" for 127.0.0.1 at 2026-01-24 22:08:50 +0000
+  
+ActionController::RoutingError (No route matches [GET] "/.well-known/appspecific/com.chrome.devtools.json"):
+  
+Started GET "/search?brand=Acme&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:08:59 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:29:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:30:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 9.5ms | GC: 4.2ms)
+  Rendered layout layouts/application.html.erb (Duration: 11.5ms | GC: 4.7ms)
+Completed 200 OK in 30ms (Views: 13.5ms | ActiveRecord: 0.8ms (3 queries, 0 cached) | GC: 13.1ms)
+
+
+Started GET "/.well-known/appspecific/com.chrome.devtools.json" for 127.0.0.1 at 2026-01-24 22:08:59 +0000
+  
+ActionController::RoutingError (No route matches [GET] "/.well-known/appspecific/com.chrome.devtools.json"):
+  
+Started GET "/search?brand=Acme&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:09:00 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:29:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:30:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.4ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 8.1ms | GC: 1.4ms)
+  Rendered layout layouts/application.html.erb (Duration: 11.3ms | GC: 1.4ms)
+Completed 200 OK in 16ms (Views: 11.7ms | ActiveRecord: 0.7ms (3 queries, 0 cached) | GC: 1.4ms)
+
+
+Started GET "/.well-known/appspecific/com.chrome.devtools.json" for 127.0.0.1 at 2026-01-24 22:09:00 +0000
+  
+ActionController::RoutingError (No route matches [GET] "/.well-known/appspecific/com.chrome.devtools.json"):
+  
+Started GET "/search?brand=Acme&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:21:14 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search reports"}
+  [1m[36mBrand Load (1.7ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:29:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:30:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.5ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 6.6ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.9ms | GC: 0.0ms)
+Completed 200 OK in 19ms (Views: 10.8ms | ActiveRecord: 2.3ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/search?brand=Acme&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:22:41 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:29:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:30:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 6.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.4ms | GC: 0.0ms)
+Completed 200 OK in 40ms (Views: 12.2ms | ActiveRecord: 2.9ms (3 queries, 0 cached) | GC: 3.2ms)
+
+
+Started GET "/search?brand=Acme&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:24:57 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.4ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:29:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:30:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 5.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.4ms | GC: 0.0ms)
+Completed 200 OK in 19ms (Views: 9.4ms | ActiveRecord: 0.8ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/search?brand=Acme&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:24:58 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:29:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:30:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 6.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.3ms | GC: 0.0ms)
+Completed 200 OK in 18ms (Views: 10.1ms | ActiveRecord: 0.7ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/search?brand=Acme&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:24:59 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:29:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:30:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 3.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.9ms | GC: 0.0ms)
+Completed 200 OK in 21ms (Views: 6.5ms | ActiveRecord: 0.8ms (3 queries, 0 cached) | GC: 2.8ms)
+
+
+Started GET "/search?brand=Acme&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:24:59 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:29:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:30:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 6.3ms | GC: 1.2ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.8ms | GC: 1.2ms)
+Completed 200 OK in 17ms (Views: 11.8ms | ActiveRecord: 0.6ms (3 queries, 0 cached) | GC: 1.2ms)
+
+
+Started GET "/search?brand=Acme&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:25:00 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:29:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:30:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 6.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.9ms | GC: 0.0ms)
+Completed 200 OK in 16ms (Views: 8.8ms | ActiveRecord: 0.7ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/search?brand=Acme&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:25:00 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:29:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:30:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 12.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 14.7ms | GC: 0.0ms)
+Completed 200 OK in 23ms (Views: 15.6ms | ActiveRecord: 0.8ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/search?brand=Acme&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:25:01 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:29:in 'SearchController#find_brand'
+  [1m[36mBrand Load (1.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:30:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 4.4ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.8ms | GC: 0.0ms)
+Completed 200 OK in 21ms (Views: 9.0ms | ActiveRecord: 1.5ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/search?brand=Acme&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:25:14 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:29:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:30:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.7ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 8.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 11.7ms | GC: 0.0ms)
+Completed 200 OK in 20ms (Views: 12.3ms | ActiveRecord: 1.1ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/search?brand=tESLA&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:25:18 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "tESLA", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'tesla') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:29:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.4ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%tesla%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:30:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.4ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 8.6ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.8ms | GC: 0.0ms)
+Completed 200 OK in 19ms (Views: 11.6ms | ActiveRecord: 0.9ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/search?brand=tESLA&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:25:21 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "tESLA", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'tesla') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:29:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%tesla%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:30:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 4.6ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.5ms | GC: 0.0ms)
+Completed 200 OK in 14ms (Views: 9.3ms | ActiveRecord: 0.6ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-01-24 22:25:25 +0000
+Processing by BrandsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering brands/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='brands'*/[0m
+  ↳ app/views/brands/index.html.erb:14
+  Rendered brands/index.html.erb within layouts/application (Duration: 6.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.3ms | GC: 0.6ms)
+Completed 200 OK in 20ms (Views: 12.7ms | ActiveRecord: 1.3ms (1 query, 0 cached) | GC: 1.1ms)
+
+
+Started GET "/reports" for 127.0.0.1 at 2026-01-24 22:25:28 +0000
+Processing by ReportsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reports/index.html.erb within layouts/application
+  [1m[36mReport Load (0.2ms)[0m  [1m[34mSELECT "reports".* FROM "reports" ORDER BY "reports"."reported_at" DESC LIMIT 200 /*action='index',application='ProductQualityDb',controller='reports'*/[0m
+  ↳ app/views/reports/index.html.erb:20
+  Rendered reports/index.html.erb within layouts/application (Duration: 2.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.8ms | GC: 0.3ms)
+Completed 200 OK in 14ms (Views: 6.7ms | ActiveRecord: 1.2ms (1 query, 0 cached) | GC: 0.5ms)
+
+
+Started GET "/reports/new" for 127.0.0.1 at 2026-01-24 22:25:31 +0000
+Processing by ReportsController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering reports/new.html.erb within layouts/application
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='new',application='ProductQualityDb',controller='reports'*/[0m
+  ↳ app/views/reports/new.html.erb:18
+  [1m[36mProduct Load (0.2ms)[0m  [1m[34mSELECT "products".* FROM "products" ORDER BY "products"."name" ASC /*action='new',application='ProductQualityDb',controller='reports'*/[0m
+  ↳ app/views/reports/new.html.erb:23
+  Rendered reports/new.html.erb within layouts/application (Duration: 48.0ms | GC: 0.7ms)
+  Rendered layout layouts/application.html.erb (Duration: 49.6ms | GC: 0.7ms)
+Completed 200 OK in 105ms (Views: 49.6ms | ActiveRecord: 1.9ms (2 queries, 0 cached) | GC: 0.9ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-01-24 22:25:40 +0000
+Processing by BrandsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering brands/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='brands'*/[0m
+  ↳ app/views/brands/index.html.erb:14
+  Rendered brands/index.html.erb within layouts/application (Duration: 23.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 27.1ms | GC: 0.5ms)
+Completed 200 OK in 30ms (Views: 28.3ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.5ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-01-24 22:25:41 +0000
+Processing by BrandsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering brands/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='brands'*/[0m
+  ↳ app/views/brands/index.html.erb:14
+  Rendered brands/index.html.erb within layouts/application (Duration: 3.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.6ms | GC: 0.0ms)
+Completed 200 OK in 7ms (Views: 5.5ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-01-24 22:25:42 +0000
+Processing by BrandsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering brands/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='brands'*/[0m
+  ↳ app/views/brands/index.html.erb:14
+  Rendered brands/index.html.erb within layouts/application (Duration: 3.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.8ms | GC: 0.0ms)
+Completed 200 OK in 6ms (Views: 5.6ms | ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-01-24 22:26:47 +0000
+Processing by BrandsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering brands/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='brands'*/[0m
+  ↳ app/views/brands/index.html.erb:14
+  Rendered brands/index.html.erb within layouts/application (Duration: 17.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 19.0ms | GC: 0.0ms)
+Completed 200 OK in 21ms (Views: 19.6ms | ActiveRecord: 0.3ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-01-24 22:28:47 +0000
+Processing by BrandsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering brands/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='brands'*/[0m
+  ↳ app/views/brands/index.html.erb:14
+  Rendered brands/index.html.erb within layouts/application (Duration: 2.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.3ms | GC: 0.0ms)
+Completed 200 OK in 5ms (Views: 3.8ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-01-24 22:28:47 +0000
+Processing by BrandsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering brands/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='brands'*/[0m
+  ↳ app/views/brands/index.html.erb:14
+  Rendered brands/index.html.erb within layouts/application (Duration: 4.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.6ms | GC: 0.0ms)
+Completed 200 OK in 11ms (Views: 9.3ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-01-24 22:38:28 +0000
+Processing by BrandsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering brands/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.8ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='brands'*/[0m
+  ↳ app/views/brands/index.html.erb:14
+  Rendered brands/index.html.erb within layouts/application (Duration: 17.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 20.4ms | GC: 0.0ms)
+Completed 200 OK in 28ms (Views: 21.9ms | ActiveRecord: 0.8ms (1 query, 0 cached) | GC: 0.6ms)
+
+
+Started GET "/" for 127.0.0.1 at 2026-01-24 22:39:24 +0000
+Processing by BrandsController#index as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering brands/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='brands'*/[0m
+  ↳ app/views/brands/index.html.erb:14
+  Rendered brands/index.html.erb within layouts/application (Duration: 5.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.9ms | GC: 1.0ms)
+Completed 200 OK in 12ms (Views: 9.8ms | ActiveRecord: 0.2ms (1 query, 0 cached) | GC: 1.0ms)
+
+
+Started GET "/search?brand=Acme&commit=Search" for 127.0.0.1 at 2026-01-24 22:39:41 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search"}
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:31:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:32:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 7.1ms | GC: 0.6ms)
+  Rendered layout layouts/application.html.erb (Duration: 11.5ms | GC: 0.6ms)
+Completed 200 OK in 36ms (Views: 13.7ms | ActiveRecord: 1.8ms (3 queries, 0 cached) | GC: 1.0ms)
+
+
+Started GET "/search?brand=Acme&commit=Search" for 127.0.0.1 at 2026-01-24 22:41:16 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search"}
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:31:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:32:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 5.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.7ms | GC: 0.0ms)
+Completed 200 OK in 31ms (Views: 12.2ms | ActiveRecord: 2.6ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/search?brand=Acme&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:41:17 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:31:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.4ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:32:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 3.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.0ms | GC: 0.0ms)
+Completed 200 OK in 19ms (Views: 7.6ms | ActiveRecord: 0.9ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/search?brand=Acme&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:41:19 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:31:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.5ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:32:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 4.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.4ms | GC: 0.0ms)
+Completed 200 OK in 20ms (Views: 7.3ms | ActiveRecord: 1.0ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/search?brand=Acme&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:41:19 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:31:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:32:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 5.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.1ms | GC: 0.0ms)
+Completed 200 OK in 12ms (Views: 8.0ms | ActiveRecord: 0.6ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/search?brand=Acme&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:41:52 +0000
+  [1m[36mActiveRecord::SchemaMigration Load (0.4ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='ProductQualityDb'*/[0m
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:31:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:32:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 4.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 37.0ms | GC: 21.7ms)
+Completed 200 OK in 75ms (Views: 42.6ms | ActiveRecord: 2.5ms (3 queries, 0 cached) | GC: 21.7ms)
+
+
+Started GET "/search?brand=Acme&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:41:57 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:31:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.9ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:32:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 3.8ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 9.1ms | GC: 0.0ms)
+Completed 200 OK in 20ms (Views: 10.3ms | ActiveRecord: 1.5ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/.well-known/appspecific/com.chrome.devtools.json" for 127.0.0.1 at 2026-01-24 22:42:20 +0000
+  
+ActionController::RoutingError (No route matches [GET] "/.well-known/appspecific/com.chrome.devtools.json"):
+  
+Started GET "/search?brand=Acme&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:42:22 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:31:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.6ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:32:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 4.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 7.2ms | GC: 0.0ms)
+Completed 200 OK in 22ms (Views: 12.0ms | ActiveRecord: 1.1ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/.well-known/appspecific/com.chrome.devtools.json" for 127.0.0.1 at 2026-01-24 22:42:22 +0000
+  
+ActionController::RoutingError (No route matches [GET] "/.well-known/appspecific/com.chrome.devtools.json"):
+  
+Started GET "/search?brand=Acme&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:43:02 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:31:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.8ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:32:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 6.5ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 10.2ms | GC: 0.0ms)
+Completed 200 OK in 24ms (Views: 11.2ms | ActiveRecord: 1.3ms (3 queries, 0 cached) | GC: 1.1ms)
+
+
+Started GET "/.well-known/appspecific/com.chrome.devtools.json" for 127.0.0.1 at 2026-01-24 22:43:02 +0000
+  
+ActionController::RoutingError (No route matches [GET] "/.well-known/appspecific/com.chrome.devtools.json"):
+  
+Started GET "/search?brand=Acme&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:43:11 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Acme", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'acme') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:38:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%acme%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:39:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 3.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 5.9ms | GC: 0.0ms)
+Completed 200 OK in 39ms (Views: 8.6ms | ActiveRecord: 2.8ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/search?brand=Tesla&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:43:19 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Tesla", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'tesla') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:38:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%tesla%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:39:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 2.7ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.9ms | GC: 0.0ms)
+Completed 200 OK in 14ms (Views: 6.2ms | ActiveRecord: 0.7ms (3 queries, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/search?brand=Knirps&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:44:22 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Knirps", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'knirps') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:38:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.4ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%knirps%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:39:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.1ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 6.5ms | GC: 2.3ms)
+  Rendered layout layouts/application.html.erb (Duration: 8.9ms | GC: 2.3ms)
+Completed 200 OK in 49ms (Views: 10.6ms | ActiveRecord: 1.7ms (3 queries, 0 cached) | GC: 22.9ms)
+
+
+Started GET "/search?brand=Knirps&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:44:24 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Knirps", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'knirps') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:38:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.3ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%knirps%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:39:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 2.9ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 4.6ms | GC: 0.0ms)
+Completed 200 OK in 17ms (Views: 5.6ms | ActiveRecord: 0.7ms (3 queries, 0 cached) | GC: 2.5ms)
+
+
+Started GET "/search?brand=Knirps&commit=Search+reports" for 127.0.0.1 at 2026-01-24 22:44:24 +0000
+Processing by SearchController#index as HTML
+  Parameters: {"brand" => "Knirps", "commit" => "Search reports"}
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) = 'knirps') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:38:in 'SearchController#find_brand'
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" WHERE (lower(name) LIKE '%knirps%') ORDER BY "brands"."id" ASC LIMIT 1 /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/controllers/search_controller.rb:39:in 'SearchController#find_brand'
+  Rendering layout layouts/application.html.erb
+  Rendering search/index.html.erb within layouts/application
+  [1m[36mBrand Load (0.2ms)[0m  [1m[34mSELECT "brands".* FROM "brands" ORDER BY "brands"."name" ASC /*action='index',application='ProductQualityDb',controller='search'*/[0m
+  ↳ app/views/search/index.html.erb:13
+  Rendered search/index.html.erb within layouts/application (Duration: 2.0ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 3.1ms | GC: 0.0ms)
+Completed 200 OK in 13ms (Views: 3.6ms | ActiveRecord: 0.6ms (3 queries, 0 cached) | GC: 4.0ms)
+
+

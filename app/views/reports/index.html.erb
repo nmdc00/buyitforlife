@@ -1,0 +1,28 @@
+<h1>Reports</h1>
+
+<p>
+  <%= link_to "Back to brands", brands_path %>
+  |
+  <%= link_to "Submit a report", new_report_path %>
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Brand</th>
+      <th>Product</th>
+      <th>Title</th>
+      <th>Reported</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @reports.each do |report| %>
+      <tr>
+        <td><%= report.brand&.name %></td>
+        <td><%= report.product&.name %></td>
+        <td><%= link_to(report.title.presence || "Report ##{report.id}", report_path(report)) %></td>
+        <td><%= report.reported_at&.to_date || "Unknown" %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

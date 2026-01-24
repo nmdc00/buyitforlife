@@ -1,0 +1,112 @@
+<section class="search-hero">
+  <div class="search-hero__copy">
+    <h1>Trace product quality signals worldwide</h1>
+    <p>Search a brand, then drill into a specific item to see where reports originate.</p>
+
+    <%= form_with url: search_path, method: :get, local: true, class: "search-form" do |form| %>
+      <div class="search-form__row">
+        <div class="search-field">
+          <%= form.label :brand, "Brand" %>
+          <%= form.text_field :brand, value: @brand_query, list: "brand-options", placeholder: "e.g. Acme", autocomplete: "off" %>
+          <datalist id="brand-options">
+            <% @brands.each do |brand| %>
+              <option value="<%= brand.name %>"></option>
+            <% end %>
+          </datalist>
+        </div>
+
+        <% if @brand %>
+          <div class="search-field">
+            <%= form.label :product_id, "Product (optional)" %>
+            <%= form.select :product_id,
+              options_from_collection_for_select(@products, :id, :name, @product_id),
+              { include_blank: "All products" } %>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="search-form__actions">
+        <%= form.submit "Search reports" %>
+        <% if @brand %>
+          <span class="search-form__hint">Found <strong><%= @brand.name %></strong>.</span>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</section>
+
+<section class="search-globe">
+  <div class="globe-card">
+    <div
+      class="globe-canvas"
+      data-globe="true"
+      data-pins="<%= @country_pins.to_json %>"
+      data-unknowns="<%= @unknown_countries.to_json %>"
+      aria-label="Rotating world with report pins"
+      role="img"></div>
+    <div class="globe-caption">Report origin heat points</div>
+  </div>
+</section>
+
+<section class="search-results">
+  <% if @brand || @brand_query.present? %>
+    <h2>Report origins</h2>
+    <% if @reports.any? %>
+      <div class="search-results__grid">
+        <div>
+          <ul class="country-list">
+            <% @country_pins.each do |pin| %>
+              <li>
+                <span class="country-pin"></span>
+                <strong><%= pin[:country] %></strong>
+                <span class="country-count"><%= pin[:count] %></span>
+              </li>
+            <% end %>
+            <% @unknown_countries.each do |country| %>
+              <li>
+                <span class="country-pin country-pin--unknown"></span>
+                <strong><%= country[:country] %></strong>
+                <span class="country-count"><%= country[:count] %></span>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+        <div class="search-results__reports">
+          <h3>Recent reports</h3>
+          <ul>
+            <% @reports.each do |report| %>
+              <li>
+                <%= link_to(report.title.presence || "Report ##{report.id}", report_path(report)) %>
+                <small><%= report.reported_at&.to_date || "Unknown date" %></small>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    <% else %>
+      <p>No reports for <%= @brand_display_name.presence || "this brand" %> yet.</p>
+      <div class="search-results__fallback">
+        <p>Recent Reddit posts (newest first):</p>
+        <% if @reddit_posts.any? %>
+          <ul class="reddit-list">
+            <% @reddit_posts.each do |post| %>
+              <li>
+                <a href="<%= post[:permalink] %>" target="_blank" rel="noopener">
+                  <%= post[:title] %>
+                </a>
+                <small>
+                  r/<%= post[:subreddit] %> ·
+                  <%= Time.at(post[:created_utc]).to_date if post[:created_utc].present? %>
+                </small>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p>No Reddit results yet.</p>
+        <% end %>
+      </div>
+    <% end %>
+  <% else %>
+    <p class="search-results__empty">Enter a brand name to see its global report footprint.</p>
+  <% end %>
+</section>

@@ -1,0 +1,37 @@
+<h1><%= @report.title.presence || "Report ##{@report.id}" %></h1>
+
+<p>
+  <strong>Brand:</strong> <%= link_to @report.brand.name, brand_path(@report.brand) %><br>
+  <strong>Product:</strong> <%= @report.product&.name || "Unknown" %><br>
+  <strong>Country:</strong> <%= @report.country.presence || "Unknown" %><br>
+  <strong>Reported:</strong> <%= @report.reported_at&.to_date || "Unknown" %>
+</p>
+
+<% if @report.body_excerpt.present? %>
+  <h2>Excerpt</h2>
+  <p><%= @report.body_excerpt %></p>
+<% end %>
+
+<% if @report.permalink.present? %>
+  <p>
+    <strong>Source:</strong>
+    <%= link_to "Reddit link", @report.permalink, target: "_blank", rel: "noopener" %>
+  </p>
+<% end %>
+
+<% if @report.evidences.any? %>
+  <h2>Evidence</h2>
+  <ul>
+    <% @report.evidences.each do |evidence| %>
+      <li>
+        <strong><%= evidence.kind %></strong>
+        <%= evidence.url.present? ? link_to(evidence.url, evidence.url, target: "_blank", rel: "noopener") : "" %>
+        <%= "— #{evidence.description}" if evidence.description.present? %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<p>
+  <%= link_to "Back to reports", reports_path %>
+</p>

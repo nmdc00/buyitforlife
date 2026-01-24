@@ -1,0 +1,315 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Space+Grotesk:wght@400;600&display=swap");
+
+:root {
+  --ink: #08121e;
+  --mist: #edf1f7;
+  --ocean: #0f3d68;
+  --glow: #7de1ff;
+  --sunset: #ff6a5b;
+  --slate: #6d7a8b;
+  --panel: rgba(255, 255, 255, 0.8);
+  --shadow: rgba(8, 18, 30, 0.15);
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top right, rgba(125, 225, 255, 0.4), transparent 45%),
+    radial-gradient(circle at 15% 10%, rgba(255, 106, 91, 0.2), transparent 40%),
+    linear-gradient(135deg, #f7f5ef 0%, #f1f7ff 60%, #e6f2ff 100%);
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-family: "Fraunces", "Times New Roman", serif;
+  letter-spacing: 0.01em;
+}
+
+a {
+  color: var(--ocean);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.search-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: 3rem 8vw 1rem;
+}
+
+.search-hero__copy h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  margin-bottom: 0.5rem;
+}
+
+.search-hero__copy p {
+  color: var(--slate);
+  font-size: 1.05rem;
+  margin-bottom: 2rem;
+}
+
+.search-form {
+  background: var(--panel);
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 24px 45px var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.search-form__row {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.search-field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.search-field input,
+.search-field select {
+  width: 100%;
+  border: 1px solid rgba(8, 18, 30, 0.15);
+  border-radius: 12px;
+  padding: 0.6rem 0.8rem;
+  font-size: 1rem;
+  font-family: inherit;
+  background: white;
+}
+
+.search-form__actions {
+  margin-top: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.search-form__actions input[type="submit"] {
+  border: none;
+  background: var(--ocean);
+  color: white;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.search-form__hint {
+  color: var(--slate);
+}
+
+.search-globe {
+  display: grid;
+  justify-items: center;
+  padding: 1rem 8vw 2rem;
+}
+
+.globe-card {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 24px;
+  box-shadow: inset 0 0 45px rgba(8, 18, 30, 0.18);
+}
+
+.globe-canvas {
+  width: clamp(320px, 60vw, 520px);
+  height: clamp(320px, 60vw, 520px);
+  display: block;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(8, 18, 30, 0.35);
+}
+
+.globe-canvas canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.globe-caption {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--slate);
+}
+
+.search-results {
+  padding: 1rem 8vw 4rem;
+}
+
+.search-results__grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(240px, 1.2fr);
+  gap: 2rem;
+}
+
+.country-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.country-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0.6rem 0.8rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 18px rgba(8, 18, 30, 0.08);
+}
+
+.country-pin {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--sunset);
+  box-shadow: 0 0 10px rgba(255, 106, 91, 0.6);
+}
+
+.country-pin--unknown {
+  background: var(--slate);
+  box-shadow: none;
+}
+
+.country-count {
+  margin-left: auto;
+  font-weight: 600;
+}
+
+.search-results__reports ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.search-results__fallback {
+  background: rgba(255, 255, 255, 0.85);
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  box-shadow: 0 12px 22px rgba(8, 18, 30, 0.1);
+}
+
+.reddit-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.6rem 0 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.reddit-list li {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0.6rem 0.8rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(8, 18, 30, 0.08);
+  display: grid;
+  gap: 0.2rem;
+}
+
+.search-results__empty {
+  color: var(--slate);
+}
+
+.landing-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: 3rem 8vw 1rem;
+}
+
+.landing-hero__copy h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  margin-bottom: 0.4rem;
+}
+
+.landing-hero__copy p {
+  color: var(--slate);
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.brand-grid {
+  padding: 0 8vw 4rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.brand-grid__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.brand-grid__list li {
+  background: rgba(255, 255, 255, 0.82);
+  padding: 1rem 1.2rem;
+  border-radius: 16px;
+  box-shadow: 0 12px 22px rgba(8, 18, 30, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.brand-grid__count {
+  color: var(--slate);
+  font-size: 0.9rem;
+}
+
+.brand-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.brand-actions a {
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .landing-hero {
+    padding-top: 2rem;
+  }
+
+  .globe-canvas {
+    width: clamp(260px, 72vw, 360px);
+    height: clamp(260px, 72vw, 360px);
+  }
+}
+
+@media (max-width: 720px) {
+  .search-results__grid {
+    grid-template-columns: 1fr;
+  }
+}

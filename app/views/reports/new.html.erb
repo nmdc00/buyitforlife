@@ -1,0 +1,77 @@
+<h1>Submit a Report</h1>
+
+<% if @report.errors.any? %>
+  <div>
+    <h2><%= pluralize(@report.errors.count, "error") %> prevented this report from being saved:</h2>
+    <ul>
+      <% @report.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: @report do |form| %>
+  <div>
+    <%= form.label :brand_id, "Brand" %><br>
+    <%= form.collection_select :brand_id, Brand.order(:name), :id, :name, prompt: "Select a brand" %>
+  </div>
+
+  <div>
+    <%= form.label :product_id, "Product (optional)" %><br>
+    <%= form.collection_select :product_id, Product.order(:name), :id, :name, prompt: "Select a product" %>
+  </div>
+
+  <div>
+    <%= form.label :country, "Country" %><br>
+    <%= form.text_field :country %>
+  </div>
+
+  <div>
+    <%= form.label :title %><br>
+    <%= form.text_field :title %>
+  </div>
+
+  <div>
+    <%= form.label :body_excerpt, "Report details" %><br>
+    <%= form.text_area :body_excerpt, rows: 6 %>
+  </div>
+
+  <div>
+    <%= form.label :permalink, "Source link (optional)" %><br>
+    <%= form.url_field :permalink %>
+  </div>
+
+  <div>
+    <%= form.label :photo_url, "Photo URL (optional)" %><br>
+    <%= form.url_field :photo_url %>
+  </div>
+
+  <div>
+    <%= form.label :purchase_date %><br>
+    <%= form.date_field :purchase_date %>
+  </div>
+
+  <div>
+    <%= form.label :failure_date %><br>
+    <%= form.date_field :failure_date %>
+  </div>
+
+  <div>
+    <%= form.label :confidence_score, "Confidence score (0-100)" %><br>
+    <%= form.number_field :confidence_score, in: 0..100 %>
+  </div>
+
+  <div>
+    <%= form.label :status %><br>
+    <%= form.text_field :status %>
+  </div>
+
+  <div>
+    <%= form.submit "Submit" %>
+  </div>
+<% end %>
+
+<p>
+  <%= link_to "Back to reports", reports_path %>
+</p>

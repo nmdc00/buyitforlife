@@ -1,0 +1,40 @@
+<h1><%= @brand.name %></h1>
+
+<p><%= @brand.description %></p>
+
+<p>
+  <%= link_to "Back to brands", brands_path %> |
+  <%= link_to "All reports", reports_path %>
+</p>
+
+<h2>Timeline (events)</h2>
+<% if @events.any? %>
+  <ul>
+    <% @events.each do |event| %>
+      <li>
+        <strong><%= event.occurred_on || "Unknown date" %></strong> —
+        <%= event.kind %>
+        <%= "(#{event.description})" if event.description.present? %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No events yet.</p>
+<% end %>
+
+<h2>Recent reports</h2>
+<% if @reports.any? %>
+  <ul>
+    <% @reports.each do |report| %>
+      <li>
+        <%= link_to(report.title.presence || "Report ##{report.id}", report_path(report)) %>
+        <small>
+          <%= report.reported_at&.to_date || "Unknown date" %>
+          <%= "— #{report.product&.name}" if report.product %>
+        </small>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No reports yet.</p>
+<% end %>
